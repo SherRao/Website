@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.12.0](https://github.com/SherRao/Website/compare/v0.11.3...v0.12.0) (2026-12-02)
+
+
+### Features
+
+* **admin-api:** add signed upload authorization and local uploads ([#149](https://github.com/SherRao/Website/issues/149)) ([f4f2269](https://github.com/SherRao/Website/commit/f4f2269c91a296ad83b0ede8f7e0a0314d3d3f50))
+* **admin-api:** add the signed content API contract ([#146](https://github.com/SherRao/Website/issues/146)) ([ee87745](https://github.com/SherRao/Website/commit/ee87745aa0db6cc1ba90e9a3b808743355322364))
+* **admin-api:** add the signed read endpoints ([#147](https://github.com/SherRao/Website/issues/147)) ([ad1c1e0](https://github.com/SherRao/Website/commit/ad1c1e00435fc13b00d571e32c72cecd099391b9))
+* **admin-api:** add the signed save and restore endpoints ([#148](https://github.com/SherRao/Website/issues/148)) ([168daef](https://github.com/SherRao/Website/commit/168daefeeeb71a26a48245d0c093c76774e43e5c))
+
+
+### Documentation
+
+* **openspec:** propose extracting the content admin into its own app ([#144](https://github.com/SherRao/Website/issues/144)) ([95f2880](https://github.com/SherRao/Website/commit/95f2880042f10d69657b78ea980e263b293311b0))
+* **openspec:** tick the admin app's tasks 6.1 to 6.8 ([#152](https://github.com/SherRao/Website/issues/152)) ([2021fd5](https://github.com/SherRao/Website/commit/2021fd5975774395d55b556e438285c18310d019))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @electric-sql/pglite from 0.5.16 to 0.5.17 ([#155](https://github.com/SherRao/Website/issues/155)) ([271f0c3](https://github.com/SherRao/Website/commit/271f0c394538bb942a5b239410011a10cbf0e8dd))
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([#158](https://github.com/SherRao/Website/issues/158)) ([cd55f6e](https://github.com/SherRao/Website/commit/cd55f6ea090a4e7f1d3f99d4e87401b747247b1d))
+* **deps:** bump lint-staged from 17.6.1 to 17.6.2 ([#157](https://github.com/SherRao/Website/issues/157)) ([217573b](https://github.com/SherRao/Website/commit/217573b44bf0dd5027eeaf3d2df8194ed288f8c9))
+* **deps:** bump oxlint from 1.93.0 to 1.94.0 ([#153](https://github.com/SherRao/Website/issues/153)) ([860af7d](https://github.com/SherRao/Website/commit/860af7d12c5f27832878fd98123f7f2e25b30afd))
+* **deps:** bump vitest from 5.1.0 to 5.1.1 ([#154](https://github.com/SherRao/Website/issues/154)) ([20950c5](https://github.com/SherRao/Website/commit/20950c5ba953d06909fd1224742da14ae744afe6))
+
 ## [0.11.3](https://github.com/SherRao/Website/compare/v0.11.2...v0.11.3) (2026-11-19)
 
 
