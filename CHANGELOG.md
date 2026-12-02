@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.0](https://github.com/SherRao/Website/compare/v0.12.0...v0.13.0) (2026-12-02)
+
+
+### Features
+
+* **admin-contract:** add multiselect and point fields and save warnings ([#159](https://github.com/SherRao/Website/issues/159)) ([ad9003c](https://github.com/SherRao/Website/commit/ad9003c6a95150af5dff93c125b46fae14f3cf43))
+* **footer:** show the live release version ([#161](https://github.com/SherRao/Website/issues/161)) ([68bc4a3](https://github.com/SherRao/Website/commit/68bc4a3c3a336a478dbf2b3074b9a51d691985a5))
+
 ## [0.12.0](https://github.com/SherRao/Website/compare/v0.11.3...v0.12.0) (2026-12-02)
 
 
