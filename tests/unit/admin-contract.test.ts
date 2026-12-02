@@ -1,6 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 import {
     CONTRACT_VERSION,
+    type LayoutField,
+    type Manifest,
     parseSecrets,
     sign,
     SIGNATURE_HEADER,
@@ -8,6 +10,7 @@ import {
     signingString,
     TIMESTAMP_HEADER,
     verify,
+    type SectionSaveResult,
 } from "@/lib/admin-contract";
 
 const SECRET = "known-answer-secret";
@@ -162,6 +165,108 @@ describe("the admin contract", () => {
             expect(check(`${timestamp}.0`, signature)).toBe(false);
             expect(check(timestamp, signature.toUpperCase())).toBe(false);
             expect(check(timestamp, signature.slice(2))).toBe(false);
+        });
+    });
+
+    describe("wire shapes", () => {
+        /** What travels: plain JSON, so a value read back on the other side is exactly the one sent. */
+        const overTheWire = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
+
+        const tags: LayoutField = {
+            kind: "multiselect",
+            key: "levels",
+            label: "Levels",
+            hint: "Untagged lines show at every level.",
+            options: [
+                { value: "richness:healthy", label: "Richness: Healthy" },
+                { value: "richness:fat-ass", label: "Richness: Fat-ass" },
+            ],
+        };
+        const focus: LayoutField = {
+            kind: "point",
+            key: "focus",
+            label: "Focal point",
+            image: "src",
+            hint: "click the part of the photo that has to stay in view; blank: centre",
+        };
+
+        it("carry a multiselect and a point field in a section's layout", () => {
+            const manifest: Manifest = {
+                contract: CONTRACT_VERSION,
+                project: { name: "recipes", origin: "https://recipes.example" },
+                sections: [
+                    {
+                        key: "recipes",
+                        title: "Recipes",
+                        description: "Every recipe.",
+                        fields: [
+                            {
+                                kind: "list",
+                                key: "",
+                                label: "Recipes",
+                                item: "recipe",
+                                summary: "name",
+                                empty: { levels: [] },
+                                fields: [
+                                    tags,
+                                    {
+                                        kind: "group",
+                                        key: "photo",
+                                        label: "Photo",
+                                        fields: [
+                                            { kind: "upload", key: "src", label: "Photo", upload: "photo" },
+                                            focus,
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                ],
+                uploads: {},
+                flags: [],
+                saving: { enabled: true },
+                uploadMode: "local",
+            };
+            expect(overTheWire(manifest)).toEqual(manifest);
+            expect(overTheWire(tags)).toEqual({
+                kind: "multiselect",
+                key: "levels",
+                label: "Levels",
+                hint: "Untagged lines show at every level.",
+                options: [
+                    { value: "richness:healthy", label: "Richness: Healthy" },
+                    { value: "richness:fat-ass", label: "Richness: Fat-ass" },
+                ],
+            });
+            expect(overTheWire(focus)).toEqual({
+                kind: "point",
+                key: "focus",
+                label: "Focal point",
+                image: "src",
+                hint: "click the part of the photo that has to stay in view; blank: centre",
+            });
+            // Multiselect values are strings only, unlike a select's.
+            expectTypeOf<
+                Extract<LayoutField, { kind: "multiselect" }>["options"][number]["value"]
+            >().toEqualTypeOf<string>();
+            expectTypeOf<Extract<LayoutField, { kind: "point" }>["image"]>().toEqualTypeOf<string>();
+        });
+
+        it("let a successful save carry warnings, and leave them out", () => {
+            const warned: SectionSaveResult = {
+                ok: true,
+                version: "7",
+                warnings: [{ path: "recipes.0.photo.focus", message: "Too close to another spot." }],
+            };
+            const plain: SectionSaveResult = { ok: true, version: "8" };
+            expect(overTheWire(warned)).toEqual(warned);
+            expect(overTheWire(plain)).toEqual({ ok: true, version: "8" });
+            expectTypeOf<Extract<SectionSaveResult, { ok: true }>["warnings"]>().toEqualTypeOf<
+                { path: string; message: string }[] | undefined
+            >();
+            // A refusal has field errors, never warnings.
+            expectTypeOf<Extract<SectionSaveResult, { ok: false }>>().not.toHaveProperty("warnings");
         });
     });
 });
