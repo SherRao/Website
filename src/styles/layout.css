@@ -276,6 +276,28 @@
 .door .fine {
     margin-top: 48px;
 }
+/* The release tag sits after the credit like a stamp: hairline-boxed, smaller, and not uppercased. */
+.door .release {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 1px 6px;
+    border: 1px solid var(--faint);
+    border-radius: 3px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    color: var(--dim);
+    text-decoration: none;
+    vertical-align: 1px;
+    transition:
+        color 0.2s var(--ease-out),
+        border-color 0.2s var(--ease-out);
+}
+.door .release:hover,
+.door .release:focus-visible {
+    color: var(--ink);
+    border-color: var(--dim);
+}
 
 /* ---------- 404 ---------- */
 .lost {
