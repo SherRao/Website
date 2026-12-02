@@ -157,7 +157,7 @@ test("renaming the profile shows on the hero and in the footer", async ({ page }
     await setName("ada lovelace");
     await page.goto("/");
     await expect(page.locator("h1.name > span")).toHaveText(["ada", "lovelace"]);
-    await expect(page.locator(".door .fine")).toHaveText("designed and built by ada lovelace.");
+    await expect(page.locator(".door .fine .credit")).toHaveText("designed and built by ada lovelace.");
     await expect(page.locator(".loader")).toContainText("ada lovelace");
     await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute("content", "Ada Lovelace");
     await page.goto("/no-such-page");
