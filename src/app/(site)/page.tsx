@@ -17,6 +17,7 @@ import type { FounderWork, Product } from "@/content";
 import { fillGlance, nameWords, shownJobs, splitProducts } from "@/content/select";
 import { getFilms, letterboxdProfile } from "@/lib/letterboxd";
 import { linkTarget, newTab } from "@/lib/links";
+import { release } from "@/lib/release";
 
 /** A product's museum label. */
 const label = (p: Product) => ({ title: p.name, years: p.years, role: p.role, tag: p.tag, note: p.what, url: p.url });
@@ -251,7 +252,12 @@ const Home = async () => {
                                 resume
                             </a>
                         </nav>
-                        <p className="fine label-s">designed and built by {profile.name}.</p>
+                        <p className="fine label-s">
+                            <span className="credit">designed and built by {profile.name}.</span>
+                            <a className="release" href={release.url} {...newTab}>
+                                {release.tag}
+                            </a>
+                        </p>
                     </div>
                 </section>
             </main>
