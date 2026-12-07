@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.13.1](https://github.com/SherRao/Website/compare/v0.13.0...v0.13.1) (2026-12-03)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @neondatabase/serverless from 1.2.1 to 1.2.2 ([#163](https://github.com/SherRao/Website/issues/163)) ([89c6ee3](https://github.com/SherRao/Website/commit/89c6ee387e7733cbaef9152a816bb3f27937cd9d))
+* **deps:** bump @types/react from 19.3.0 to 19.3.3 ([#166](https://github.com/SherRao/Website/issues/166)) ([f9f8366](https://github.com/SherRao/Website/commit/f9f83665279bbf8cee117262e9be018fbcc86d57))
+* **deps:** bump lenis from 1.3.27 to 1.3.29 ([#162](https://github.com/SherRao/Website/issues/162)) ([0cf1929](https://github.com/SherRao/Website/commit/0cf1929645d1220f6bea33fe26fd17e146568be4))
+* **deps:** bump oxfmt from 0.77.0 to 0.80.0 ([#164](https://github.com/SherRao/Website/issues/164)) ([88a5625](https://github.com/SherRao/Website/commit/88a56250374247ef9edb86b70d58391f59b7234b))
+
 ## [0.13.0](https://github.com/SherRao/Website/compare/v0.12.0...v0.13.0) (2026-12-02)
 
 
