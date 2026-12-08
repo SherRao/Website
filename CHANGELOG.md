@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.2](https://github.com/SherRao/Website/compare/v0.13.1...v0.13.2) (2026-12-08)
+
+
+### Documentation
+
+* **resume:** add Rust, Node.js and PostgreSQL and regroup technical skills ([#168](https://github.com/SherRao/Website/issues/168)) ([b307a5a](https://github.com/SherRao/Website/commit/b307a5a8f3bf6f602a8feef98421a16e14fbb012))
+
 ## [0.13.1](https://github.com/SherRao/Website/compare/v0.13.0...v0.13.1) (2026-12-03)
 
 
