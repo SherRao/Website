@@ -4,19 +4,25 @@
 
 version: 2
 updates:
-    - package-ecosystem: "npm" # Also covers pnpm-lock.yaml
-      directory: "/"
-      schedule:
-          interval: "weekly"
-      commit-message:
-          prefix: "chore(deps)"
+  - package-ecosystem: "npm" # Also covers pnpm-lock.yaml
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      # The CLI and shared config must move together: a newer config can
+      # enable rules that an older CLI does not implement.
+      commitlint:
+        patterns:
+          - "@commitlint/*"
 
-    - package-ecosystem: "github-actions"
-      # "/" covers .github/workflows; composite actions must be listed explicitly
-      directories:
-          - "/"
-          - "/.github/actions/*"
-      schedule:
-          interval: "weekly"
-      commit-message:
-          prefix: "ci(deps)"
+  - package-ecosystem: "github-actions"
+    # "/" covers .github/workflows; composite actions must be listed explicitly
+    directories:
+      - "/"
+      - "/.github/actions/*"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci(deps)"

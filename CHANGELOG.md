@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.13.3](https://github.com/SherRao/Website/compare/v0.13.2...v0.13.3) (2026-12-08)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @commitlint/config-conventional from 21.2.4 to 21.3.0 ([#165](https://github.com/SherRao/Website/issues/165)) ([0060eb5](https://github.com/SherRao/Website/commit/0060eb5dbe440a21aaee7ba27658441ee938debc))
+
+
+### Continuous Integration
+
+* **auto-assign:** trigger on pull_request so PRs get assigned again ([#170](https://github.com/SherRao/Website/issues/170)) ([3477cf6](https://github.com/SherRao/Website/commit/3477cf6323fc3aace468c94f66371bbb7ba32731))
+* **deps:** group commitlint packages in Dependabot updates ([#172](https://github.com/SherRao/Website/issues/172)) ([64c5cfc](https://github.com/SherRao/Website/commit/64c5cfc1363430d10e9da44f4b487c0ddfb6f63c))
+
 ## [0.13.2](https://github.com/SherRao/Website/compare/v0.13.1...v0.13.2) (2026-12-08)
 
 
