@@ -9,7 +9,7 @@ export const products: Product[] = [
         id: "tab",
         name: "tab",
         isNew: true,
-        what: "a shared expense tracker for trips and events. scan a receipt, tag who got what, and it works out who owes whom in the fewest payments.",
+        what: "scan a receipt, tag who got what, and settle the trip in the fewest payments.",
         role: "side project",
         years: "2026",
         stack: "next.js, drizzle, postgres, tesseract.js",
