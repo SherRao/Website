@@ -7,7 +7,7 @@ vi.mock("@vercel/blob/client", () => ({ handleUpload: (...args: unknown[]) => ha
 
 const { POST } = await import("@/app/admin/upload/route");
 const { blobUploadsEnabled } = await import("@/lib/local-uploads");
-const { UPLOADS, uploadPathname } = await import("@/lib/upload-rules");
+const { isUploadKind, UPLOADS, uploadPathname } = await import("@/lib/upload-rules");
 
 const tokenRequest = () =>
     new Request("http://localhost/admin/upload", {
@@ -37,6 +37,14 @@ describe("Blob uploads where saving is off", () => {
         expect(res.status).toBe(503);
         expect((await res.json()).error).toMatch(/CONTENT_SOURCE=db/);
         expect(handleUpload).not.toHaveBeenCalled();
+    });
+});
+
+describe("upload kinds", () => {
+    it("are the declared ones only, not inherited object keys or values that merely stringify to one", () => {
+        expect(["resume", "photo"].filter(isUploadKind)).toEqual(["resume", "photo"]);
+        const others = ["toString", "constructor", "__proto__", "hasOwnProperty", "avatar", "", ["resume"], null];
+        expect([...others, undefined].filter(isUploadKind)).toEqual([]);
     });
 });
 

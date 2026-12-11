@@ -32,7 +32,7 @@ export const UPLOADS = {
 
 export type UploadKind = keyof typeof UPLOADS;
 
-export const isUploadKind = (v: unknown): v is UploadKind => v === "resume" || v === "photo";
+export const isUploadKind = (v: unknown): v is UploadKind => typeof v === "string" && Object.hasOwn(UPLOADS, v);
 
 /**
  * The storage path for a new upload: resume/<uuid>.pdf or photos/<uuid>.<ext>. Blob files are public from the moment
