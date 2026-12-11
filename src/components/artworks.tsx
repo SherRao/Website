@@ -132,7 +132,7 @@ const LISTENERS = { you: 80, sam: 320 } as const;
 /** MuSpace: two listeners joined by the albums they share. */
 export const SharedTaste = () => (
     <div className="piece" role="img" aria-label="Two listeners joined by the two albums they both love">
-        <svg viewBox="0 0 400 400" aria-hidden="true" className="mu">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
             {ALBUMS.map((y, i) =>
                 (Object.keys(LISTENERS) as (keyof typeof LISTENERS)[])
                     .filter((who) => SHARED.has(i) || (who === "you" ? i === 0 : i === 3))
