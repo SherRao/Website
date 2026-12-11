@@ -51,9 +51,8 @@ const copyOf = (item: HTMLElement) => {
     copy.dataset.copy = "";
     if (copy.tabIndex >= 0) copy.tabIndex = -1;
     copy.querySelectorAll<HTMLElement>("a, [tabindex]").forEach((el) => (el.tabIndex = -1));
-    [copy, ...copy.querySelectorAll<HTMLElement>(".rv")].forEach(
-        (el) => el.classList.contains("rv") && el.classList.add("is-in"),
-    );
+    if (copy.classList.contains("rv")) copy.classList.add("is-in");
+    copy.querySelectorAll<HTMLElement>(".rv").forEach((el) => el.classList.add("is-in"));
     copy.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => showCount(el));
     return copy;
 };

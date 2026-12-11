@@ -273,6 +273,9 @@ test.describe("phone", () => {
         await page.goto("/");
         const strip = page.locator(".mosaic");
         await strip.scrollIntoViewIfNeeded();
+        // Hide the originals again once revealed, so only the copying itself can show a copy's final state.
+        await expect(strip.locator(".rv").first()).toHaveClass(/is-in/);
+        await strip.evaluate((el) => el.querySelectorAll(".rv").forEach((r) => r.classList.remove("is-in")));
         const left = () => strip.evaluate((el) => el.scrollLeft);
         // The drift starts 2.5s after the strip comes into view; leave headroom for a loaded CI machine.
         await expect.poll(left, { timeout: 10_000 }).toBeGreaterThan(10);
@@ -285,6 +288,7 @@ test.describe("phone", () => {
             true,
         );
         expect(await copies.evaluateAll((els) => els.every((el) => el.tabIndex < 0))).toBe(true);
+        await expect(page.locator("[data-copy].rv:not(.is-in), [data-copy] .rv:not(.is-in)")).toHaveCount(0);
 
         // A press stops it where it is.
         await strip.dispatchEvent("pointerdown");
