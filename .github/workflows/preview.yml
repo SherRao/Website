@@ -1,0 +1,98 @@
+name: Preview
+
+# Vercel doesn't deploy branches automatically (see vercel.json). The repository owner comments
+# "/preview" on a pull request to deploy its latest commit. GitHub runs issue_comment workflows
+# from the default branch, so edits to this file take effect only after they merge to main.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  deploy:
+    name: Deploy Preview
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.login == github.repository_owner &&
+      startsWith(github.event.comment.body, '/preview')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: preview-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      PR_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Acknowledge the request
+        env:
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: gh api "repos/$GH_REPO/issues/comments/$COMMENT_ID/reactions" -f content=eyes
+
+      # Vercel builds the commit straight from GitHub, so no pull request code is checked out
+      # or run here. Fork code must never be built with this project's environment variables.
+      - name: Find the pull request's latest commit
+        id: pr
+        run: |
+          pr=$(gh pr view "$PR_NUMBER" --json isCrossRepository,headRefName,headRefOid)
+          if [ "$(jq -r .isCrossRepository <<<"$pr")" != "false" ]; then
+            echo "::error::Previews are not available for pull requests from forks."
+            exit 1
+          fi
+          echo "ref=$(jq -r .headRefName <<<"$pr")" >>"$GITHUB_OUTPUT"
+          echo "sha=$(jq -r .headRefOid <<<"$pr")" >>"$GITHUB_OUTPUT"
+
+      - name: Deploy to Vercel
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          REPO_ID: ${{ github.event.repository.id }}
+          NAME: ${{ github.event.repository.name }}
+          REF: ${{ steps.pr.outputs.ref }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          vercel() {
+            curl --silent --show-error --fail-with-body \
+              --header "Authorization: Bearer $VERCEL_TOKEN" \
+              --header "Content-Type: application/json" "$@"
+          }
+          body=$(jq -n --arg name "${NAME,,}" --arg project "$VERCEL_PROJECT_ID" \
+            --arg ref "$REF" --arg sha "$SHA" --argjson repo "$REPO_ID" \
+            '{name: $name, project: $project, gitSource: {type: "github", repoId: $repo, ref: $ref, sha: $sha}}')
+          if ! res=$(vercel --data "$body" "https://api.vercel.com/v13/deployments?teamId=$VERCEL_ORG_ID"); then
+            echo "$res"
+            exit 1
+          fi
+          id=$(jq -r .id <<<"$res")
+          url="https://$(jq -r .url <<<"$res")"
+
+          while true; do
+            state=$(vercel "https://api.vercel.com/v13/deployments/$id?teamId=$VERCEL_ORG_ID" | jq -r .readyState)
+            case "$state" in
+              READY) break ;;
+              ERROR | CANCELED)
+                echo "::error::Deployment $id ended as $state."
+                exit 1
+                ;;
+            esac
+            sleep 10
+          done
+          echo "url=$url" >>"$GITHUB_OUTPUT"
+
+      - name: Post the preview URL
+        env:
+          SHA: ${{ steps.pr.outputs.sha }}
+          URL: ${{ steps.deploy.outputs.url }}
+        run: gh pr comment "$PR_NUMBER" --body "Preview of $SHA is ready at $URL"
+
+      - name: Report a failure
+        if: failure()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: gh pr comment "$PR_NUMBER" --body "The preview deployment failed. See $RUN_URL"
