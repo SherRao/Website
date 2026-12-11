@@ -264,14 +264,17 @@ describe("saving content", () => {
             expect(fetch).not.toHaveBeenCalled();
         });
 
-        it("is refused if the file can't be read", async () => {
-            vi.stubGlobal(
-                "fetch",
-                vi.fn(async () => new Response("", { status: 404 })),
-            );
+        it.each([
+            ["the store answers with an error", async () => new Response("", { status: 404 })],
+            ["the request fails", async () => Promise.reject(new TypeError("fetch failed"))],
+        ])("is refused if the file can't be read because %s", async (_, respond) => {
+            vi.stubGlobal("fetch", vi.fn(respond));
             const profile = { ...fixtures.profile, resume: { url: blobResume } };
+            const message = "The resume file couldn't be read. Upload it again.";
             expect(await saveSectionContent("profile", profile, await versionOf("profile"))).toMatchObject({
                 ok: false,
+                message: `${message} Nothing was saved.`,
+                fieldErrors: [{ path: "resume.url", message }],
             });
         });
     });
