@@ -3,7 +3,7 @@ import { isBlobUrl, isSectionKey, sectionSchemas, type SectionData, type Section
 import type { FieldError, Rejection, SaveResult, SectionSaveResult } from "./admin-contract";
 import { startsLikePdf, UPLOADS } from "./upload-rules";
 
-export type { FieldError, Rejection, SaveResult, SectionSaveResult };
+export type { Rejection, SaveResult, SectionSaveResult };
 
 /*
  * Saving and restoring content, for both the in-site admin's Server Actions and the content API. Neither check here
