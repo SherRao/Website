@@ -415,35 +415,6 @@
 .films small {
     color: var(--dim);
 }
-.frames {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-top: 12px;
-}
-.frames i {
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    border: 1px dashed var(--faint);
-    font-style: normal;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--dim);
-}
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
-}
-.chips span {
-    padding: 4px 10px;
-    border: 1px dashed var(--faint);
-    border-radius: 999px;
-    font-size: 12px;
-    color: var(--dim);
-}
 .now-track {
     display: grid;
     grid-template-columns: 52px minmax(0, 1fr);
@@ -576,9 +547,6 @@
 }
 /* Short laptop screens: tighten the panels so everything still fits one screen. */
 @media (max-height: 780px) and (min-width: 961px) {
-    .frames i {
-        aspect-ratio: 3 / 2;
-    }
     .job {
         padding: 3px 0;
     }

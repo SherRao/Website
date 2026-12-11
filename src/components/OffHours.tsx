@@ -47,14 +47,7 @@ export const OffHours = ({ films, offHours, letterboxd }: OffHoursProps) => (
         <div className="card" data-span="2">
             <span className="label-s">through the lens</span>
             <h3>photography</h3>
-            <Filled item={offHours.photography}>
-                <div className="frames" aria-hidden="true">
-                    <i>photo</i>
-                    <i>photo</i>
-                    <i>photo</i>
-                    <i>photo</i>
-                </div>
-            </Filled>
+            <Filled item={offHours.photography} />
         </div>
         <a className="card" data-span="3" href={letterboxd} {...newTab}>
             <span className="label-s">last watched</span>
@@ -74,11 +67,7 @@ export const OffHours = ({ films, offHours, letterboxd }: OffHoursProps) => (
             <span className="label-s">in the kitchen</span>
             <h3>cooking</h3>
             <Filled item={offHours.cooking}>
-                <div className="chips">
-                    {offHours.cooking.prompts.map((p, i) => (
-                        <span key={i}>{p}</span>
-                    ))}
-                </div>
+                {offHours.cooking.prompts.length > 0 && <p>{offHours.cooking.prompts.join(", ")}</p>}
             </Filled>
         </div>
     </div>
