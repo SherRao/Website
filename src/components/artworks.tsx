@@ -116,7 +116,7 @@ export const KaraokeScore = ({ score }: { score: number }) => (
     <div className="piece piece--kabo" role="img" aria-label={`Kabo scoring a karaoke line: ${score} out of 100`}>
         <div className="kabo" aria-hidden="true">
             <span className="kabo-cap">pitch + lyrics</span>
-            <span className="kabo-score" data-count={score} data-prefix="" data-suffix="">
+            <span className="kabo-score" data-count={score}>
                 {score}
             </span>
             <Wave bars={24} />
