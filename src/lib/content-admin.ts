@@ -32,6 +32,8 @@ const refused = (reason: RefusalReason, message: string, fieldErrors: FieldError
 /** How long a save waits to read a new resume's first bytes, in ms. A hung read refuses the save. */
 const RESUME_CHECK_TIMEOUT = 10_000;
 
+const RESUME_UNREADABLE = "The resume file couldn't be read. Upload it again.";
+
 /**
  * Why a profile save can't publish its resume, or null if it can. A resume uploaded to Blob went there straight from
  * the browser, so the server never saw its bytes: before a save first points the site at it, its first bytes are
@@ -49,10 +51,10 @@ const resumeProblem = async (key: SectionKey, data: unknown): Promise<string | n
             cache: "no-store",
             signal: AbortSignal.timeout(RESUME_CHECK_TIMEOUT),
         });
-        if (!res.ok) return "The resume file couldn't be read. Upload it again.";
+        if (!res.ok) return RESUME_UNREADABLE;
         return startsLikePdf(new Uint8Array(await res.arrayBuffer())) ? null : UPLOADS.resume.wrongType;
     } catch {
-        return "The resume file couldn't be read. Upload it again.";
+        return RESUME_UNREADABLE;
     }
 };
 
