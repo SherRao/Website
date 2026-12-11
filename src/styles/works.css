@@ -115,10 +115,22 @@
     text-decoration: none;
     transition: color 150ms ease;
 }
+/* A linked item gets a hairline under its name, like the page's other rules, and lights up on hover. Items without
+   a link stay plain, so the two read apart at a glance. */
+.also-chips > a {
+    text-decoration: underline 1px var(--faint);
+    text-underline-offset: 5px;
+    transition:
+        color 150ms ease,
+        text-decoration-color 150ms ease;
+}
 .also-chips > a:hover {
     color: var(--gel);
+    text-decoration-color: var(--gel);
 }
 .also-chips .tag {
+    /* inline-block, so the name's underline stops at the name */
+    display: inline-block;
     margin-left: 4px;
     font-family: var(--font-sans);
     font-size: 13px;
