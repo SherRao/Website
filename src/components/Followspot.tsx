@@ -1,6 +1,6 @@
 import { useId, type Ref } from "react";
 
-export type FollowspotMood = "cue" | "listening" | "sleep" | "hi" | "out";
+type FollowspotMood = "cue" | "listening" | "sleep" | "hi" | "out";
 
 /** Eyes and mouth for each mood. */
 type Eyes = "dot" | "happy" | "closed" | "x";
