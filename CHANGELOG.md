@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.13.4](https://github.com/SherRao/Website/compare/v0.13.3...v0.13.4) (2026-12-10)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @axe-core/playwright from 4.14.0 to 4.14.1 ([#173](https://github.com/SherRao/Website/issues/173)) ([5c85239](https://github.com/SherRao/Website/commit/5c8523947d7afd92c353c51212a72fcf7d42c1ba))
+* **deps:** bump @types/node from 26.6.6 to 26.6.11 ([#177](https://github.com/SherRao/Website/issues/177)) ([fb77c6f](https://github.com/SherRao/Website/commit/fb77c6f10cf34ed475d191055ccf736aaa9ca5ab))
+* **deps:** bump @vercel/blob from 2.8.2 to 2.9.0 ([#175](https://github.com/SherRao/Website/issues/175)) ([e31929f](https://github.com/SherRao/Website/commit/e31929f6354828f6cb8eb40bf0d4f437e3c9ba9e))
+* **deps:** bump lenis from 1.3.29 to 1.3.30 ([#176](https://github.com/SherRao/Website/issues/176)) ([5ba37b1](https://github.com/SherRao/Website/commit/5ba37b1f06988d6ea97cce164519127ee73aae2a))
+* **deps:** bump lint-staged from 17.6.2 to 17.7.0 ([#179](https://github.com/SherRao/Website/issues/179)) ([aef6d4c](https://github.com/SherRao/Website/commit/aef6d4c6dcd7112a3706132b10191a8141263df7))
+* **deps:** bump next from 16.4.6 to 16.5.0 ([#180](https://github.com/SherRao/Website/issues/180)) ([4d55007](https://github.com/SherRao/Website/commit/4d55007a658e720239ee4352ecbdafb7603813f0))
+* **deps:** bump oxfmt from 0.80.0 to 0.81.0 ([#174](https://github.com/SherRao/Website/issues/174)) ([cae719c](https://github.com/SherRao/Website/commit/cae719c15a8f7b6a5d1a4e3c93d69e651a393991))
+* **deps:** bump oxlint from 1.94.0 to 1.96.0 ([#181](https://github.com/SherRao/Website/issues/181)) ([4711d80](https://github.com/SherRao/Website/commit/4711d809c4c9907c5cb894a7a3b50e21e7ee1084))
+* **deps:** bump vitest from 5.1.1 to 5.1.2 ([#183](https://github.com/SherRao/Website/issues/183)) ([daf20b7](https://github.com/SherRao/Website/commit/daf20b7acd54c2795da893aaaa46ed2928f68fb2))
+
+
+### Continuous Integration
+
+* **previews:** deploy previews on demand with a /preview comment ([#184](https://github.com/SherRao/Website/issues/184)) ([3cb429a](https://github.com/SherRao/Website/commit/3cb429a35a039cbd644502ba3f409789c4ac4397))
+
 ## [0.13.3](https://github.com/SherRao/Website/compare/v0.13.2...v0.13.3) (2026-12-08)
 
 
