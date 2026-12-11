@@ -7,7 +7,7 @@ const SHORT = "(max-height: 640px)";
 /** The small layout: panels stack and scroll normally, with no pinning or snapping, and rows scroll sideways. */
 export const SMALL_LAYOUT = `${NARROW}, ${SHORT}`;
 
-export const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 /**
  * Runs an effect's `setup` with the visitor's reduced-motion preference, and again whenever they change it, after

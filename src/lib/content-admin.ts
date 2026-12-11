@@ -11,7 +11,7 @@ export type { FieldError, Rejection, SaveResult, SectionSaveResult };
  * session, or a request signature) and expires the section's cache tag after a success.
  */
 
-export const STALE_MESSAGE =
+const STALE_MESSAGE =
     "This section was saved somewhere else (another tab or window) after you opened it. Nothing was saved. Copy " +
     "anything you need, then reload the page to edit the latest version.";
 
