@@ -52,7 +52,8 @@
     justify-content: space-between;
     align-items: center;
     height: 60px;
-    padding: 0 var(--pad);
+    /* the same left and right edges as the chapters' 1280px column (.panel-in), so the page reads as one column */
+    padding: 0 max(var(--pad), (100% - 1280px) / 2);
     font-family: var(--font-sans);
     font-size: 13px;
     background: linear-gradient(to bottom, rgba(12, 11, 13, 0.92), transparent);
@@ -147,6 +148,8 @@
     display: grid;
     grid-template-rows: 1fr auto auto;
     gap: 24px;
+    /* lines up with the chapters' 1280px column and the nav */
+    padding-inline: max(var(--pad), (100% - 1280px) / 2);
     padding-bottom: 28px;
 }
 .name {
@@ -188,6 +191,8 @@
     margin: 0;
     font-size: clamp(28px, 3vw, 46px);
     line-height: 1.04;
+    /* two even lines rather than one long line and a lone last word */
+    text-wrap: balance;
 }
 .headline em {
     color: var(--gel);
