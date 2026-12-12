@@ -66,14 +66,14 @@
 .wl .title {
     display: block;
     font-family: var(--font-serif);
-    font-size: 21px;
+    font-size: 22px;
     font-style: italic;
     line-height: 1.15;
 }
 .wl .title span {
     font-family: var(--font-sans);
     font-style: normal;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--dim);
 }
 .wl .role {
@@ -174,7 +174,7 @@
 }
 .kabo-cap {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--dim);
