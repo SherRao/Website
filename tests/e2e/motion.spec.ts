@@ -319,6 +319,18 @@ test("loader covers the page, then lifts after 1.5s", async ({ page }) => {
     await expect(page.locator(".loader")).toBeHidden({ timeout: 5000 });
 });
 
+test("the loader stays up once lifted when reduced motion is turned on and off again", async ({ page }) => {
+    await page.goto("/");
+    const loader = page.locator(".loader");
+    await expect(loader).toBeHidden({ timeout: 5000 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator("html")).not.toHaveClass(/motion/);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    // A replayed curtain covers the page for 1.5s before lifting again, so a waiting assertion would miss it.
+    await page.waitForTimeout(300);
+    expect(await loader.isVisible()).toBe(false);
+});
+
 test("turning reduced motion on mid-visit stops the motion, and turning it off starts it again", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".loader")).toBeHidden({ timeout: 5000 });
