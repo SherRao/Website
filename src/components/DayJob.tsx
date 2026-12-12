@@ -11,9 +11,6 @@ import { aimAt, Followspot, pivotOn, setAim } from "./Followspot";
 /** How long the light stays on a name before walking on to the next, in ms. */
 const DWELL = 5200;
 
-/** Where a job's link goes: its story elsewhere on the page, or its site. */
-const jobHref = (job: Job) => job.link ?? job.url;
-
 /** The job's latest role. */
 const role = (job: Job) => latestStint(job.stints).role;
 
@@ -26,9 +23,9 @@ export const When = ({ job, inline = false }: { job: Job; inline?: boolean }) =>
     </span>
 );
 
-/** The visit or read-the-story link for a job, if it has somewhere to go. */
+/** The read-the-story link (elsewhere on the page) or visit link (its site) for a job, if it has somewhere to go. */
 const More = ({ job }: { job: Job }) => {
-    const href = jobHref(job);
+    const href = job.link ?? job.url;
     if (!href) return null;
     return (
         <a className="more label-s" href={href} {...linkTarget(href)}>

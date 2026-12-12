@@ -277,6 +277,11 @@
     grid-column: 3;
     grid-row: 1 / -1;
     align-self: start;
+    padding: clamp(20px, 3vh, 32px) clamp(20px, 2.4vw, 36px);
+    background:
+        radial-gradient(120% 90% at 0% 30%, color-mix(in srgb, var(--gel) 9%, transparent), transparent 70%),
+        var(--card);
+    border: 1px solid var(--line);
 }
 /* "hover" with a mouse, "tap" on touch */
 .cue-sheet .hint .on-touch {
@@ -400,13 +405,6 @@
 .cue-sheet .inline-story .more:focus {
     display: inline-block;
     margin: 2px 0 6px;
-}
-.cue-sheet .story {
-    padding: clamp(20px, 3vh, 32px) clamp(20px, 2.4vw, 36px);
-    background:
-        radial-gradient(120% 90% at 0% 30%, color-mix(in srgb, var(--gel) 9%, transparent), transparent 70%),
-        var(--card);
-    border: 1px solid var(--line);
 }
 .cue-sheet .story-in {
     display: flex;
