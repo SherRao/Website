@@ -1,4 +1,5 @@
 import { newTab } from "@/lib/links";
+import { ui } from "@/copy/ui";
 
 type WorkProps = {
     art: React.ReactNode;
@@ -32,7 +33,8 @@ export const Work = ({ art, title, years, role, tag, note, url, delay = 0 }: Wor
             {url && (
                 <p className="note">
                     <a href={url} {...newTab}>
-                        visit ↗<span className="sr-only"> {title}</span>
+                        {ui.work.visit}
+                        <span className="sr-only"> {title}</span>
                     </a>
                 </p>
             )}
