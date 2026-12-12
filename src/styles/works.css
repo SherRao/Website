@@ -558,6 +558,12 @@
         grid-column: auto;
     }
 }
+/* Laptop screens up to 880px tall: the ledger's eight jobs only fit one screen with slimmer rows. */
+@media (max-height: 880px) and (min-width: 961px) {
+    .job {
+        padding: 4px 0;
+    }
+}
 /* Short laptop screens: tighten the panels so everything still fits one screen. */
 @media (max-height: 780px) and (min-width: 961px) {
     .job {
