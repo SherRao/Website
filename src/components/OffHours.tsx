@@ -57,7 +57,10 @@ export const OffHours = ({ films, offHours, letterboxd }: OffHoursProps) => (
                 {films.slice(0, 8).map((f, i) => (
                     <li key={i}>
                         <span>
-                            {f.title} <small>{f.year}</small>
+                            {/* A no-break space keeps the year with the title's last word, so it never wraps alone. */}
+                            {f.title}
+                            {"\u00a0"}
+                            <small>{f.year}</small>
                         </span>
                         <Stars rating={f.rating} />
                     </li>
