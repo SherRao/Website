@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.1](https://github.com/SherRao/Website/compare/v0.14.0...v0.14.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **day-job:** center the cue sheet below the chapter head ([#210](https://github.com/SherRao/Website/issues/210)) ([d01ff73](https://github.com/SherRao/Website/commit/d01ff733047fdcd88c0d9a9136ddb77ba34e7ab2))
+
 ## [0.14.0](https://github.com/SherRao/Website/compare/v0.13.4...v0.14.0) (2026-12-12)
 
 
