@@ -30,13 +30,13 @@ export const profile: Profile = {
         {
             label: "now",
             title: "mappedin",
-            detail: "senior software engineer, indoor positioning & blue dot",
+            detail: "senior software engineer, blue dot",
             href: "https://www.mappedin.com",
         },
         {
             label: "founder",
             title: "konfer",
-            detail: "a canadian event, software, and initiatives consultancy that plans and runs hackathons, conferences, networking nights and yacht parties",
+            detail: "events, hackathons and software",
             href: "https://konfer.ca",
         },
         { label: "next", title: "a new company", detail: "in stealth" },
