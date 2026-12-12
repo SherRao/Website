@@ -358,15 +358,22 @@
 .shows-line a {
     text-decoration: none;
 }
+/* every show links out, so its name carries the same hairline underline as the linked "also" items */
 .shows-line b {
     font-family: var(--font-serif);
     font-style: italic;
     font-size: 17px;
     font-weight: 400;
     color: var(--ink);
+    text-decoration: underline 1px var(--faint);
+    text-underline-offset: 5px;
+    transition:
+        color 150ms ease,
+        text-decoration-color 150ms ease;
 }
 .shows-line a:hover b {
     color: var(--gel);
+    text-decoration-color: var(--gel);
 }
 
 /* ---------- off hours ---------- */
