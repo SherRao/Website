@@ -88,6 +88,8 @@ test.describe("large screen panels", () => {
         ]);
         const ids = await page.$$eval(".panel.chapter", (els) => els.map((el) => el.id));
         expect(ids).toEqual(panelIds);
+        // The phone menu lists the same sections; on the large layout its button is hidden.
+        await expect(page.locator(".nav-menu")).toBeHidden();
         await expect(page.locator(".chapter-head .label-s")).toHaveText(
             panelIds.map((id) => `${fixtures.panels.panels[id].n}.`),
         );
@@ -461,6 +463,39 @@ for (const size of [
 
 test.describe("phone", () => {
     test.use({ viewport: { width: 390, height: 844 } });
+
+    test("the menu lists the sections, and picking one closes it and goes there", async ({ page }) => {
+        await page.goto("/");
+        const menu = page.locator(".nav-menu");
+        const sheet = page.locator(".nav-sheet");
+        await expect(page.locator(".nav nav")).toBeHidden();
+        await expect(menu).toHaveText("menu");
+        await expect(sheet).toBeHidden();
+        await menu.click();
+        await expect(sheet).toBeVisible();
+        await expect(menu).toHaveText("close");
+        await expect(sheet.locator("a")).toHaveText([
+            ...panelIds.map((id) => `${fixtures.panels.panels[id].n}.${fixtures.panels.panels[id].title}`),
+            "resume",
+            "say hi",
+        ]);
+        await sheet.locator("a", { hasText: fixtures.panels.panels.stage.title }).click();
+        await expect(sheet).toBeHidden();
+        await expect(menu).toHaveText("menu");
+        await expect(page.locator("#stage-title")).toBeInViewport();
+    });
+
+    test("the menu closes with Escape and gives focus back to its button", async ({ page }) => {
+        await page.goto("/");
+        await page.locator(".nav-menu").focus();
+        await page.keyboard.press("Enter");
+        await expect(page.locator(".nav-sheet")).toBeVisible();
+        await page.keyboard.press("Tab");
+        await expect(page.locator(".nav-sheet a").first()).toBeFocused();
+        await page.keyboard.press("Escape");
+        await expect(page.locator(".nav-sheet")).toBeHidden();
+        await expect(page.locator(".nav-menu")).toBeFocused();
+    });
 
     test("cover's followspot stands left of 'rao' without covering anything", async ({ page }) => {
         await page.goto("/");

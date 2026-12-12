@@ -73,6 +73,105 @@
     color: var(--ink);
 }
 
+/* ---------- section menu: the small layout's nav (NavMenu.tsx) ----------
+   A programme of the chapters that drops from under the nav, with the page dimmed behind it. */
+.nav-menu {
+    display: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--dim);
+    cursor: pointer;
+    transition: color 150ms ease;
+}
+.nav-menu:hover {
+    color: var(--ink);
+}
+.nav-sheet {
+    position: fixed;
+    inset: 60px 0 auto;
+    width: 100%;
+    max-height: calc(100dvh - 60px);
+    margin: 0;
+    padding: 4px var(--pad) 24px;
+    overflow-y: auto;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+        opacity 200ms var(--ease-out),
+        translate 200ms var(--ease-out),
+        overlay 200ms allow-discrete,
+        display 200ms allow-discrete;
+}
+.nav-sheet:popover-open {
+    opacity: 1;
+    translate: none;
+}
+@starting-style {
+    .nav-sheet:popover-open {
+        opacity: 0;
+        translate: 0 -8px;
+    }
+}
+/* the house dims below the nav, and the bar goes solid, so the name and "close" stay clear of the page */
+html:has(.nav-sheet:popover-open) .nav {
+    background: var(--bg);
+}
+.nav-sheet::backdrop {
+    top: 60px;
+    background: rgba(12, 11, 13, 0.7);
+}
+.nav-sheet ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.nav-sheet li + li {
+    border-top: 1px solid var(--line);
+}
+.nav-sheet ol a {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: baseline;
+    padding: 12px 0;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+.nav-sheet ol a:hover,
+.nav-sheet ol a:focus-visible {
+    color: var(--gel);
+}
+.nav-sheet-more {
+    display: flex;
+    gap: 24px;
+    margin: 16px 0 0;
+    font-family: var(--font-sans);
+    font-size: 14px;
+}
+.nav-sheet-more a {
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+.nav-sheet-more a:hover {
+    color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-sheet {
+        transition: none;
+    }
+}
+
 /* ---------- panels ----------
    Each panel pins to the top and the next one slides over it. SmoothScroll.tsx snaps the page to the
    zero-height .snap markers before and between panels, measuring whichever ones render a box. The
@@ -339,6 +438,13 @@
 @media (max-width: 960px), (max-height: 640px) {
     .nav nav {
         display: none;
+    }
+    .nav-menu {
+        display: block;
+    }
+    /* the page scrolls under the bar here, so it stays solid behind the name and "menu" and only fades below them */
+    .nav {
+        background: linear-gradient(to bottom, var(--bg) 70%, transparent);
     }
     .panel {
         position: relative;
