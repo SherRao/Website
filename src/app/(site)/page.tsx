@@ -97,6 +97,7 @@ const Home = async () => {
                 name={profile.name}
                 sections={panelIds.map((id) => ({
                     id,
+                    n: panels[id].n,
                     title: panels[id].title,
                 }))}
             />

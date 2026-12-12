@@ -7,6 +7,8 @@ export const ui = {
     nav: {
         sections: "Sections",
         sayHi: "say hi",
+        menu: "menu",
+        close: "close",
     },
     loader: {
         loading: "Loading",
