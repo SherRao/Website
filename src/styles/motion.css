@@ -172,7 +172,7 @@
 }
 .loader-in {
     display: grid;
-    gap: 14px;
+    gap: 16px;
     width: min(360px, 76vw);
 }
 .loader-row {
