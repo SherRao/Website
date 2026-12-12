@@ -214,7 +214,7 @@
     font-family: var(--font-sans);
 }
 .glance > * {
-    padding: 18px 16px;
+    padding: 16px;
     text-decoration: none;
 }
 .glance > * + * {
@@ -253,7 +253,7 @@
     display: inline-block;
     max-width: 100%;
     overflow-wrap: anywhere;
-    margin-top: 14px;
+    margin-top: 16px;
     font-size: clamp(28px, 5.4vw, 88px);
     line-height: 0.95;
     text-decoration: none;
@@ -320,7 +320,7 @@
 }
 .lost-text {
     max-width: 440px;
-    margin: 18px auto 0;
+    margin: 16px auto 0;
     font-size: 18px;
     line-height: 1.55;
     color: var(--dim);
