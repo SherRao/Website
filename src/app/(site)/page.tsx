@@ -236,6 +236,7 @@ const Home = async () => {
                 <section className="panel door" id="hi" aria-labelledby="hi-title">
                     <DoorSpot />
                     <div>
+                        <span className="label-s door-n">{ui.nav.sayHiN}.</span>
                         <h2 className="label-s" id="hi-title">
                             {ui.door.heading}
                         </h2>
