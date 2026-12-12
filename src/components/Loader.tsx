@@ -1,4 +1,4 @@
-import { ui } from "@/copy/ui";
+import { ui } from "@/ui-text";
 
 /**
  * A stage cue that covers the page on first load: the cue light stands by while the line fills, turns to "go" at

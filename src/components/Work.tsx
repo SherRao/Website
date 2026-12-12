@@ -1,5 +1,5 @@
 import { newTab } from "@/lib/links";
-import { ui } from "@/copy/ui";
+import { ui } from "@/ui-text";
 
 type WorkProps = {
     art: React.ReactNode;

@@ -1,5 +1,5 @@
 import { countText } from "@/lib/count";
-import { ui } from "@/copy/ui";
+import { ui } from "@/ui-text";
 
 // Minimal artworks for the gallery works. They render their finished state; motion (count-ups, tab's two states,
 // kabo's levels) only runs when the visitor hasn't asked for reduced motion.

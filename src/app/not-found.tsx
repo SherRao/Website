@@ -5,7 +5,7 @@ import { Loader } from "@/components/Loader";
 import { PageMotion } from "@/components/PageMotion";
 import { getName } from "@/content";
 import { displayName } from "@/content/select";
-import { ui } from "@/copy/ui";
+import { ui } from "@/ui-text";
 // The site's layout doesn't wrap this page (it sits above the route groups), so it brings the site's styles itself.
 import "./(site)/globals.css";
 

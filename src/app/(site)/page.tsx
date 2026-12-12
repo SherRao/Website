@@ -18,7 +18,7 @@ import { fillGlance, nameWords, shownJobs, splitProducts } from "@/content/selec
 import { getFilms, letterboxdProfile } from "@/lib/letterboxd";
 import { linkTarget, newTab } from "@/lib/links";
 import { release } from "@/lib/release";
-import { ui } from "@/copy/ui";
+import { ui } from "@/ui-text";
 
 /** A product's museum label. */
 const label = (p: Product) => ({ title: p.name, years: p.years, role: p.role, tag: p.tag, note: p.what, url: p.url });

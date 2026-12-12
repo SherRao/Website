@@ -1,5 +1,5 @@
 /**
- * The public site's fixed interface copy: labels, headings, captions and accessible names that aren't edited
+ * The public site's fixed interface text: labels, headings, captions and accessible names that aren't edited
  * through the content store. Change the wording here; the components read it from this one object.
  */
 export const ui = {

@@ -5,7 +5,7 @@ import type { NowPlaying } from "@/lib/spotify";
 import { Wave } from "./artworks";
 import { Followspot } from "./Followspot";
 import { newTab } from "@/lib/links";
-import { ui } from "@/copy/ui";
+import { ui } from "@/ui-text";
 
 const POLL_MS = 30_000;
 

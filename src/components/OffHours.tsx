@@ -1,7 +1,7 @@
 import type { Film, Panels, Placeholder } from "@/content/types";
 import { ListeningCard } from "./ListeningCard";
 import { newTab } from "@/lib/links";
-import { ui } from "@/copy/ui";
+import { ui } from "@/ui-text";
 
 /** A film's rating as stars, read out as a whole. Letterboxd has no zero rating, so 0 means unrated and shows nothing. */
 export const Stars = ({ rating }: { rating: number }) =>
