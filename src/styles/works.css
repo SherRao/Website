@@ -416,9 +416,14 @@
 .films li {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: 12px;
     padding: 4px 0;
     border-bottom: 1px solid var(--line);
+}
+/* a long title wraps into even lines rather than leaving one word behind */
+.films li > span {
+    text-wrap: pretty;
 }
 .films .stars {
     color: var(--gel);
