@@ -248,6 +248,14 @@
    Three columns: the lamp, the names and the lit job's story card. The lamp shares the names' row, so it stands
    level with the list's middle whatever the panel's height; the last row takes the leftover height, so a tall
    card never stretches the names' row. */
+/* On the large layout the sheet takes only the height its content needs, so the panel body centers it in the room
+   below the chapter head, as it does for the other chapters, instead of stretching to the panel's bottom. Keep in
+   step with SMALL_LAYOUT in src/lib/media.ts. */
+@media (min-width: 961px) and (min-height: 641px) {
+    #dayjob .cue-sheet {
+        flex: none;
+    }
+}
 .cue-sheet {
     flex: 1;
     min-height: 0;
