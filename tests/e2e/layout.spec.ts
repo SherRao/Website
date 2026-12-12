@@ -99,7 +99,7 @@ test.describe("large screen panels", () => {
         page,
     }) => {
         await page.goto("/#dayjob");
-        const jobs = page.locator("#dayjob .ledger > li");
+        const jobs = page.locator("#dayjob .names > li");
         const shown = fixtures.jobs.jobs.filter((j) => j.show);
         await expect(jobs).toHaveCount(shown.length);
         await expect(jobs.first().locator(".org")).toHaveText("mappedin");
@@ -112,21 +112,87 @@ test.describe("large screen panels", () => {
         for (const hidden of fixtures.jobs.jobs.filter((j) => !j.show)) {
             await expect(page.locator("#dayjob")).not.toContainText(hidden.org);
         }
-        await expect(jobs.filter({ hasText: "konfer" }).locator(".org a")).toHaveAttribute("href", "#founder");
+        await expect(jobs.filter({ hasText: "konfer" }).locator(".more")).toHaveAttribute("href", "#founder");
         await expect(jobs.filter({ hasText: "konfer" }).locator(".when")).toHaveText("2024 to now");
     });
 
-    test("day job reads as text: each job's org, role and dates, with decoration hidden", async ({ page }) => {
+    test("day job reads as text: each job's org, dates, role and line in reading order, with the lamp hidden", async ({
+        page,
+    }) => {
         await page.goto("/#dayjob");
-        const items = await page.locator("#dayjob .ledger > li").all();
+        const items = await page.locator("#dayjob .names > li").all();
+        expect(items.length).toBe(fixtures.jobs.jobs.filter((j) => j.show).length);
         for (const item of items) {
-            for (const part of [".when", ".org", ".role", ".line"]) {
-                expect((await item.locator(part).innerText()).trim(), part).not.toBe("");
-            }
-            await expect(item.locator(".leader")).toHaveAttribute("aria-hidden", "true");
-            // Just the role and the line: no project names.
-            await expect(item.locator(".role > *")).toHaveCount(2);
+            const order = await item.evaluate((li) =>
+                [".org", ".when", ".title", ".line"].map((sel) => {
+                    const el = li.querySelector(sel)!;
+                    return { text: el.textContent!.trim(), at: [...li.querySelectorAll("*")].indexOf(el) };
+                }),
+            );
+            for (const { text } of order) expect(text).not.toBe("");
+            expect(order.map((o) => o.at)).toEqual([...order.map((o) => o.at)].sort((a, b) => a - b));
+            // Just the role and the line, and the link when there is one: no project names.
+            expect(await item.locator(".inline-story > :not(.more)").count()).toBe(2);
         }
+        await expect(page.locator("#dayjob .booth .followspot")).toHaveAttribute("aria-hidden", "true");
+    });
+
+    test("day job: the lamp stands level with the middle of the names", async ({ page }) => {
+        for (const size of [
+            { width: 1440, height: 900 },
+            { width: 1366, height: 720 },
+        ]) {
+            await page.setViewportSize(size);
+            await page.goto("/#dayjob");
+            await page.evaluate(() => document.fonts.ready);
+            const [spot, list] = await Promise.all(
+                ["#dayjob .sheet-spot", "#dayjob .names"].map(async (sel) => (await page.locator(sel).boundingBox())!),
+            );
+            expect(
+                Math.abs(spot.y + spot.height / 2 - (list.y + list.height / 2)),
+                `${size.width}x${size.height}`,
+            ).toBeLessThan(2);
+        }
+    });
+
+    test("day job: the light walks the names, holds while hovered, and a hovered name takes it", async ({ page }) => {
+        await page.goto("/#dayjob");
+        await expect(page.locator(".loader")).toBeHidden({ timeout: 5000 });
+        const sheet = page.locator("#dayjob .cue-sheet");
+        const lit = sheet.locator(".names button[aria-pressed='true'] .org");
+        const card = sheet.locator(".story");
+        const spot = sheet.locator(".sheet-spot");
+        await expect(lit).toHaveText("mappedin");
+        await expect(spot).toHaveAttribute("data-mood", "cue");
+        await expect(sheet.locator(".names .is-lit .cue")).toHaveCount(1);
+        // Walks on by itself, after a few seconds.
+        await expect(lit).toHaveText("spur innovation center", { timeout: 8000 });
+        await expect(card.locator(".org")).toHaveText("spur innovation center");
+
+        // Hovering a name lights it, aims the lamp at it and holds the walk.
+        const aim = () => spot.evaluate((el) => parseFloat(el.style.getPropertyValue("--aim")));
+        const before = await aim();
+        await sheet.locator(".names button", { hasText: "freelance" }).hover();
+        await expect(lit).toHaveText("freelance");
+        await expect(card.locator(".org")).toHaveText("freelance");
+        await expect(card).toHaveAttribute("aria-live", "polite");
+        await expect(spot).toHaveAttribute("data-mood", "hi");
+        await expect(sheet.locator(".cue[data-held]")).toHaveCount(1);
+        await expect.poll(aim).toBeGreaterThan(before);
+        await page.waitForTimeout(6000);
+        await expect(lit).toHaveText("freelance");
+    });
+
+    test("day job: the keyboard reaches each job's link right after its name", async ({ page }) => {
+        await page.goto("/#dayjob");
+        const konfer = page.locator("#dayjob .names > li", { hasText: "konfer" });
+        await konfer.locator("button").focus();
+        await page.keyboard.press("Tab");
+        const link = konfer.locator(".inline-story .more");
+        await expect(link).toBeFocused();
+        await expect(link).toHaveAttribute("href", "#founder");
+        expect((await link.boundingBox())!.width).toBeGreaterThan(20);
+        await expect(page.locator("#dayjob .names button[aria-pressed='true']")).toHaveText(/konfer/);
     });
 
     test("engineer panel features side projects only, tab first, linking to github", async ({ page }) => {
@@ -438,7 +504,7 @@ for (const size of [
         await page.setViewportSize(size);
         await page.goto("/");
         await page.evaluate(() => document.fonts.ready);
-        const jobs = await page.locator("#dayjob .ledger > li").evaluateAll((items) =>
+        const jobs = await page.locator("#dayjob .names > li").evaluateAll((items) =>
             items.map((el) => {
                 // The text itself, since text squeezed out of a narrow column spills past its element's box.
                 const ink = (sel: string) => {
@@ -548,17 +614,19 @@ test.describe("phone", () => {
         await expect(page.locator(".nav > a")).toHaveCSS("opacity", "1");
     });
 
-    test("day job stacks each job with no sideways scroll", async ({ page }) => {
+    test("day job stacks each job with no sideways scroll, lamp or card", async ({ page }) => {
         await page.goto("/");
-        const job = page.locator("#dayjob .ledger > li").first();
+        const job = page.locator("#dayjob .names > li").first();
         await job.scrollIntoViewIfNeeded();
-        await expect(job.locator(".leader")).toBeHidden();
-        const { when, org, line } = await job.evaluate((el) => {
+        for (const hidden of [".sheet-spot", ".story", ".hint"])
+            await expect(page.locator(`#dayjob ${hidden}`)).toBeHidden();
+        await expect(job.locator(".inline-story .more")).toBeVisible();
+        const { org, title, line } = await job.evaluate((el) => {
             const top = (sel: string) => el.querySelector(sel)!.getBoundingClientRect().top;
-            return { when: top(".when"), org: top(".org"), line: top(".line") };
+            return { org: top(".org"), title: top(".title"), line: top(".line") };
         });
-        expect(when).toBeLessThan(org);
-        expect(org).toBeLessThan(line);
+        expect(org).toBeLessThan(title);
+        expect(title).toBeLessThan(line);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     });
 

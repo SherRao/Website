@@ -1,6 +1,6 @@
 import { isValidElement, type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
-import { Ledger } from "@/components/DayJob";
+import { When } from "@/components/DayJob";
 import { OffHours } from "@/components/OffHours";
 import { fixtures } from "@/content/seed";
 
@@ -22,7 +22,7 @@ describe("render-only lists of edited content", () => {
             { role: "engineer", start: "2024-05", end: "2024-06" },
             { role: "lead", start: "2024-05", end: "2024-08" },
         ];
-        expect(duplicateKeys(Ledger({ jobs: [job] }))).toEqual([]);
+        expect(duplicateKeys(When({ job }))).toEqual([]);
     });
 
     it("key repeated films and cooking prompts uniquely", () => {

@@ -30,6 +30,15 @@ export const ui = {
         papersWritten: "papers written",
         alsoLed: "also led",
     },
+    dayJob: {
+        hover: "hover",
+        tap: "tap",
+        hold: "a name to hold the light on it",
+        swing: "a name to swing the light onto it",
+        count: (n: number, of: number) => `${n} of ${of}`,
+        readStory: "read the story →",
+        visit: (org: string) => `visit ${org} →`,
+    },
     door: {
         heading: "say hi, and the house lights come up",
         elsewhere: "Elsewhere",

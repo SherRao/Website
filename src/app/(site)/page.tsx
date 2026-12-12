@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Blank, Counter, KaraokeScore, PageInMiniature, SharedTaste, TabSplit } from "@/components/artworks";
-import { Ledger } from "@/components/DayJob";
+import { CueSheet } from "@/components/DayJob";
 import { DoorSpot } from "@/components/DoorSpot";
 import { Drift } from "@/components/Drift";
 import { Nav } from "@/components/Nav";
@@ -136,7 +136,7 @@ const Home = async () => {
                 <SnapPoint />
 
                 <Panel id="dayjob" {...panels.dayjob}>
-                    <Ledger jobs={shownJobs(jobs)} />
+                    <CueSheet jobs={shownJobs(jobs)} />
                 </Panel>
 
                 <Panel id="engineer" {...panels.engineer}>

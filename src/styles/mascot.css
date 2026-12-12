@@ -118,6 +118,18 @@
     width: auto;
 }
 
+/* ---------- on the day job panel: beside the list of names ----------
+   DayJob.tsx aims it at the lit name through --aim and --reach; with motion on, the beam stretches as it turns. */
+.sheet-spot {
+    height: clamp(88px, 13vh, 124px);
+    width: auto;
+}
+.motion .sheet-spot .fs-beam {
+    transition:
+        opacity 600ms var(--ease-out),
+        transform 600ms var(--ease-out);
+}
+
 /* ---------- on the say hi panel: huge, rising from below the screen's bottom edge ----------
    About half of it is below the panel, which clips it, so the lamp's face peeks up over the edge and its beam rises
    behind the email. The panel's copy is lifted clear of the face. */

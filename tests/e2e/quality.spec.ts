@@ -187,6 +187,7 @@ test("followspots are hidden from assistive technology and never take focus", as
         ["true", "false", false],
         ["true", "false", false],
         ["true", "false", false],
+        ["true", "false", false],
     ]);
 });
 
