@@ -151,21 +151,6 @@ html:has(.nav-sheet:popover-open) .nav {
 .nav-sheet ol a:focus-visible {
     color: var(--gel);
 }
-.nav-sheet-more {
-    display: flex;
-    gap: 24px;
-    margin: 16px 0 0;
-    font-family: var(--font-sans);
-    font-size: 14px;
-}
-.nav-sheet-more a {
-    color: var(--dim);
-    text-decoration: none;
-    transition: color 150ms ease;
-}
-.nav-sheet-more a:hover {
-    color: var(--ink);
-}
 @media (prefers-reduced-motion: reduce) {
     .nav-sheet {
         transition: none;
@@ -347,6 +332,12 @@ html:has(.nav-sheet:popover-open) .nav {
     text-align: center;
     background-image: radial-gradient(110% 90% at 50% 100%, #3a2d22 0%, #1c1612 55%, transparent 100%), var(--grid);
     background-size: auto, var(--grid-size);
+}
+/* the sixth stop after the five chapters, numbered like their heads */
+.door-n {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gel);
 }
 .door-mail {
     display: inline-block;

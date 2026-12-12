@@ -83,8 +83,8 @@ test.describe("large screen panels", () => {
         // The order itself is pinned in content.test.ts; this checks the page and the nav follow it.
         await expect(page.locator(".nav nav a")).toHaveText([
             ...panelIds.map((id) => fixtures.panels.panels[id].title),
-            "resume",
             "say hi",
+            "resume",
         ]);
         const ids = await page.$$eval(".panel.chapter", (els) => els.map((el) => el.id));
         expect(ids).toEqual(panelIds);
@@ -93,6 +93,8 @@ test.describe("large screen panels", () => {
         await expect(page.locator(".chapter-head .label-s")).toHaveText(
             panelIds.map((id) => `${fixtures.panels.panels[id].n}.`),
         );
+        // Say hi carries on the count after the chapters.
+        await expect(page.locator(".door-n")).toHaveText("vi.");
     });
 
     test("day job lists shown jobs newest first, freelancing from 2011, shopify once with both stints", async ({
@@ -542,8 +544,8 @@ test.describe("phone", () => {
         await expect(menu).toHaveText("close");
         await expect(sheet.locator("a")).toHaveText([
             ...panelIds.map((id) => `${fixtures.panels.panels[id].n}.${fixtures.panels.panels[id].title}`),
-            "resume",
-            "say hi",
+            "vi.say hi",
+            "vii.resume",
         ]);
         await sheet.locator("a", { hasText: fixtures.panels.panels.stage.title }).click();
         await expect(sheet).toBeHidden();

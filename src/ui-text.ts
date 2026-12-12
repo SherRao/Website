@@ -9,6 +9,9 @@ export const ui = {
         sayHi: "say hi",
         menu: "menu",
         close: "close",
+        /** Numbered on from the chapters (i to v, in content): say hi is the sixth stop, the resume the seventh. */
+        sayHiN: "vi",
+        resumeN: "vii",
     },
     loader: {
         loading: "Loading",
