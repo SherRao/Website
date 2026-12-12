@@ -5,6 +5,7 @@ import type { NowPlaying } from "@/lib/spotify";
 import { Wave } from "./artworks";
 import { Followspot } from "./Followspot";
 import { newTab } from "@/lib/links";
+import { ui } from "@/ui-text";
 
 const POLL_MS = 30_000;
 
@@ -46,8 +47,8 @@ export const ListeningCard = ({ hint }: { hint: string }) => {
     return (
         <div className="card" data-span="2">
             <Followspot mood={playing ? "listening" : "sleep"} className="card-spot" />
-            <span className="label-s">on repeat</span>
-            <h3>music i listen to</h3>
+            <span className="label-s">{ui.listening.label}</span>
+            <h3>{ui.listening.title}</h3>
             {playing ? (
                 <a className="now-track" href={playing.url} {...newTab}>
                     {/* Album art comes from Spotify's CDN; a plain img avoids adding it to next/image's allowed hosts. */}
@@ -62,7 +63,7 @@ export const ListeningCard = ({ hint }: { hint: string }) => {
                 <p>{hint}</p>
             )}
             <Wave />
-            <p aria-live="polite">{playing ? "playing now on spotify" : "not listening right now"}</p>
+            <p aria-live="polite">{playing ? ui.listening.playing : ui.listening.idle}</p>
         </div>
     );
 };

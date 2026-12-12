@@ -172,7 +172,7 @@
 }
 .loader-in {
     display: grid;
-    gap: 14px;
+    gap: 16px;
     width: min(360px, 76vw);
 }
 .loader-row {
@@ -269,6 +269,10 @@
         transform: translateY(-100%);
         visibility: hidden;
     }
+}
+/* Loader.tsx hides it for good once the curtain is up; the display above would override the hidden attribute */
+.loader[hidden] {
+    display: none;
 }
 @media (prefers-reduced-motion: reduce) {
     .loader {

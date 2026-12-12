@@ -52,7 +52,8 @@
     justify-content: space-between;
     align-items: center;
     height: 60px;
-    padding: 0 var(--pad);
+    /* the same left and right edges as the chapters' 1280px column (.panel-in), so the page reads as one column */
+    padding: 0 max(var(--pad), (100% - 1280px) / 2);
     font-family: var(--font-sans);
     font-size: 13px;
     background: linear-gradient(to bottom, rgba(12, 11, 13, 0.92), transparent);
@@ -70,6 +71,90 @@
 }
 .nav nav a:hover {
     color: var(--ink);
+}
+
+/* ---------- section menu: the small layout's nav (NavMenu.tsx) ----------
+   A programme of the chapters that drops from under the nav, with the page dimmed behind it. */
+.nav-menu {
+    display: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--dim);
+    cursor: pointer;
+    transition: color 150ms ease;
+}
+.nav-menu:hover {
+    color: var(--ink);
+}
+.nav-sheet {
+    position: fixed;
+    inset: 60px 0 auto;
+    width: 100%;
+    max-height: calc(100dvh - 60px);
+    margin: 0;
+    padding: 4px var(--pad) 24px;
+    overflow-y: auto;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+        opacity 200ms var(--ease-out),
+        translate 200ms var(--ease-out),
+        overlay 200ms allow-discrete,
+        display 200ms allow-discrete;
+}
+.nav-sheet:popover-open {
+    opacity: 1;
+    translate: none;
+}
+@starting-style {
+    .nav-sheet:popover-open {
+        opacity: 0;
+        translate: 0 -8px;
+    }
+}
+/* the house dims below the nav, and the bar goes solid, so the name and "close" stay clear of the page */
+html:has(.nav-sheet:popover-open) .nav {
+    background: var(--bg);
+}
+.nav-sheet::backdrop {
+    top: 60px;
+    background: rgba(12, 11, 13, 0.7);
+}
+.nav-sheet ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.nav-sheet li + li {
+    border-top: 1px solid var(--line);
+}
+.nav-sheet ol a {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: baseline;
+    padding: 12px 0;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+.nav-sheet ol a:hover,
+.nav-sheet ol a:focus-visible {
+    color: var(--gel);
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-sheet {
+        transition: none;
+    }
 }
 
 /* ---------- panels ----------
@@ -138,7 +223,8 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    /* safe: if a body is ever taller than its room, it runs off the bottom instead of up into the chapter head */
+    justify-content: safe center;
 }
 
 /* ---------- cover ---------- */
@@ -146,6 +232,8 @@
     display: grid;
     grid-template-rows: 1fr auto auto;
     gap: 24px;
+    /* lines up with the chapters' 1280px column and the nav */
+    padding-inline: max(var(--pad), (100% - 1280px) / 2);
     padding-bottom: 28px;
 }
 .name {
@@ -187,6 +275,8 @@
     margin: 0;
     font-size: clamp(28px, 3vw, 46px);
     line-height: 1.04;
+    /* two even lines rather than one long line and a lone last word */
+    text-wrap: balance;
 }
 .headline em {
     color: var(--gel);
@@ -208,7 +298,7 @@
     font-family: var(--font-sans);
 }
 .glance > * {
-    padding: 18px 16px;
+    padding: 16px;
     text-decoration: none;
 }
 .glance > * + * {
@@ -243,11 +333,17 @@
     background-image: radial-gradient(110% 90% at 50% 100%, #3a2d22 0%, #1c1612 55%, transparent 100%), var(--grid);
     background-size: auto, var(--grid-size);
 }
+/* the sixth stop after the five chapters, numbered like their heads */
+.door-n {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gel);
+}
 .door-mail {
     display: inline-block;
     max-width: 100%;
     overflow-wrap: anywhere;
-    margin-top: 14px;
+    margin-top: 16px;
     font-size: clamp(28px, 5.4vw, 88px);
     line-height: 0.95;
     text-decoration: none;
@@ -314,7 +410,7 @@
 }
 .lost-text {
     max-width: 440px;
-    margin: 18px auto 0;
+    margin: 16px auto 0;
     font-size: 18px;
     line-height: 1.55;
     color: var(--dim);
@@ -333,6 +429,13 @@
 @media (max-width: 960px), (max-height: 640px) {
     .nav nav {
         display: none;
+    }
+    .nav-menu {
+        display: block;
+    }
+    /* the page scrolls under the bar here, so it stays solid behind the name and "menu" and only fades below them */
+    .nav {
+        background: linear-gradient(to bottom, var(--bg) 70%, transparent);
     }
     .panel {
         position: relative;

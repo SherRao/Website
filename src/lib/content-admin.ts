@@ -3,7 +3,7 @@ import { isBlobUrl, isSectionKey, sectionSchemas, type SectionData, type Section
 import type { FieldError, Rejection, SaveResult, SectionSaveResult } from "./admin-contract";
 import { startsLikePdf, UPLOADS } from "./upload-rules";
 
-export type { FieldError, Rejection, SaveResult, SectionSaveResult };
+export type { Rejection, SaveResult, SectionSaveResult };
 
 /*
  * Saving and restoring content, for both the in-site admin's Server Actions and the content API. Neither check here
@@ -11,7 +11,7 @@ export type { FieldError, Rejection, SaveResult, SectionSaveResult };
  * session, or a request signature) and expires the section's cache tag after a success.
  */
 
-export const STALE_MESSAGE =
+const STALE_MESSAGE =
     "This section was saved somewhere else (another tab or window) after you opened it. Nothing was saved. Copy " +
     "anything you need, then reload the page to edit the latest version.";
 
@@ -32,6 +32,8 @@ const refused = (reason: RefusalReason, message: string, fieldErrors: FieldError
 /** How long a save waits to read a new resume's first bytes, in ms. A hung read refuses the save. */
 const RESUME_CHECK_TIMEOUT = 10_000;
 
+const RESUME_UNREADABLE = "The resume file couldn't be read. Upload it again.";
+
 /**
  * Why a profile save can't publish its resume, or null if it can. A resume uploaded to Blob went there straight from
  * the browser, so the server never saw its bytes: before a save first points the site at it, its first bytes are
@@ -49,10 +51,10 @@ const resumeProblem = async (key: SectionKey, data: unknown): Promise<string | n
             cache: "no-store",
             signal: AbortSignal.timeout(RESUME_CHECK_TIMEOUT),
         });
-        if (!res.ok) return "The resume file couldn't be read. Upload it again.";
+        if (!res.ok) return RESUME_UNREADABLE;
         return startsLikePdf(new Uint8Array(await res.arrayBuffer())) ? null : UPLOADS.resume.wrongType;
     } catch {
-        return "The resume file couldn't be read. Upload it again.";
+        return RESUME_UNREADABLE;
     }
 };
 

@@ -1,4 +1,4 @@
-/* Gallery works, the day job ledger, the stage mosaic and the off-hours cards. */
+/* Gallery works, the day job cue sheet, the stage mosaic and the off-hours cards. */
 
 .row {
     display: grid;
@@ -66,14 +66,14 @@
 .wl .title {
     display: block;
     font-family: var(--font-serif);
-    font-size: 21px;
+    font-size: 22px;
     font-style: italic;
     line-height: 1.15;
 }
 .wl .title span {
     font-family: var(--font-sans);
     font-style: normal;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--dim);
 }
 .wl .role {
@@ -97,31 +97,44 @@
 .also-chips {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
+    align-items: baseline;
+    gap: 8px 28px;
     margin-top: 2.4vh;
     font-family: var(--font-sans);
     font-size: 13px;
+    color: var(--dim);
 }
-.also-chips .label-s {
-    margin-right: 6px;
-}
+/* each item reads like a credit in the stage panel's shows line: the name in serif, its note after it */
 .also-chips > a,
 .also-chips > span:not(.label-s),
 .also-chips > cite {
-    padding: 5px 12px;
-    border: 1px solid var(--faint);
-    border-radius: 999px;
-    font-style: normal;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-style: italic;
+    color: var(--ink);
     text-decoration: none;
+    transition: color 150ms ease;
+}
+/* A linked item gets a hairline under its name, like the page's other rules, and lights up on hover. Items without
+   a link stay plain, so the two read apart at a glance. */
+.also-chips > a {
+    text-decoration: underline 1px var(--faint);
+    text-underline-offset: 5px;
+    transition:
+        color 150ms ease,
+        text-decoration-color 150ms ease;
 }
 .also-chips > a:hover {
-    border-color: var(--gel);
     color: var(--gel);
+    text-decoration-color: var(--gel);
 }
 .also-chips .tag {
-    margin-left: 8px;
-    font-size: 11.5px;
+    /* inline-block, so the name's underline stops at the name */
+    display: inline-block;
+    margin-left: 4px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-style: normal;
     color: var(--dim);
 }
 .also-wrote {
@@ -161,7 +174,7 @@
 }
 .kabo-cap {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--dim);
@@ -231,57 +244,192 @@
     fill: var(--dim);
 }
 
-/* ---------- day job ledger: a playbill's credits, newest first ---------- */
-.ledger {
+/* ---------- day job: a cue sheet, the followspot lighting one name at a time ----------
+   Three columns: the lamp, the names and the lit job's story card. The lamp shares the names' row, so it stands
+   level with the list's middle whatever the panel's height; the last row takes the leftover height, so a tall
+   card never stretches the names' row. */
+.cue-sheet {
+    flex: 1;
+    min-height: 0;
     display: grid;
-    grid-template-columns: max-content max-content minmax(24px, 1fr) minmax(0, 48ch);
-    column-gap: 16px;
+    grid-template-columns: auto minmax(0, 5fr) minmax(0, 5fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(16px, 2.5vw, 40px);
+    padding-top: clamp(14px, 2vh, 22px);
+    border-top: 1px solid var(--faint);
+}
+.cue-sheet .booth {
+    grid-area: 2 / 1;
+    align-self: center;
+    pointer-events: none;
+}
+.cue-sheet .hint {
+    grid-area: 1 / 2;
+    margin: 0 0 12px;
+}
+.cue-sheet .names {
+    grid-area: 2 / 2;
     margin: 0;
     padding: 0;
     list-style: none;
-    font-family: var(--font-sans);
-    font-size: 13px;
-    line-height: 1.45;
-    border-top: 1px solid var(--faint);
 }
-.job {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    align-items: baseline;
-    padding: clamp(6px, 1.1vh, 10px) 0;
-    border-bottom: 1px solid var(--line);
+.cue-sheet .story {
+    grid-column: 3;
+    grid-row: 1 / -1;
+    align-self: start;
+    padding: clamp(20px, 3vh, 32px) clamp(20px, 2.4vw, 36px);
+    background:
+        radial-gradient(120% 90% at 0% 30%, color-mix(in srgb, var(--gel) 9%, transparent), transparent 70%),
+        var(--card);
+    border: 1px solid var(--line);
 }
-.job .when {
-    display: grid;
-    min-width: 13ch;
+/* "hover" with a mouse, "tap" on touch */
+.cue-sheet .hint .on-touch {
+    display: none;
 }
-.job .org {
+@media (hover: none) {
+    .cue-sheet .hint .on-pointer {
+        display: none;
+    }
+    .cue-sheet .hint .on-touch {
+        display: inline;
+    }
+}
+.cue-sheet .org {
     font-family: var(--font-serif);
-    font-size: clamp(18px, 1.5vw, 22px);
     font-style: italic;
     line-height: 1.15;
 }
-.job .org a {
-    text-decoration: none;
+.cue-sheet .title {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink);
 }
-.job .org a:hover {
+.cue-sheet .line {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--ink) 72%, transparent);
+    text-wrap: pretty;
+}
+.cue-sheet .when {
+    display: grid;
+    align-content: start;
+}
+/* in a sentence: "jan to apr 2023 and may to aug 2022" */
+.cue-sheet .when.inline {
+    display: inline;
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    color: inherit;
+}
+.cue-sheet .when.inline span + span::before {
+    content: " and ";
+}
+.cue-sheet .more {
+    align-self: flex-start;
+    margin-top: 4px;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+.cue-sheet .more:hover {
     color: var(--gel);
 }
-.job .leader {
-    border-bottom: 1px dotted var(--faint);
-    translate: 0 -4px;
+.cue-sheet .names li {
+    position: relative;
 }
-.job .role {
-    display: grid;
-    gap: 1px;
+.cue-sheet .names button {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(2px, 0.6vh, 6px) 0;
+    cursor: pointer;
 }
-.job .line {
-    margin: 0;
-    padding-left: 1.5ch;
-    color: var(--dim);
-    font-size: 12px;
-    line-height: 1.5;
+.cue-sheet .names button:focus-visible {
+    outline: 2px solid var(--gel);
+    outline-offset: 2px;
+}
+.cue-sheet .names .org {
+    font-size: clamp(24px, 2.4vw, 36px);
+    color: color-mix(in srgb, var(--ink) 36%, transparent);
+    transition: color 300ms var(--ease-out);
+}
+.cue-sheet .names .when {
+    color: var(--faint);
+}
+.cue-sheet .names button:hover .org {
+    color: color-mix(in srgb, var(--ink) 80%, transparent);
+}
+/* the lit name stays in the light while hovered */
+.cue-sheet .names .is-lit button :is(.org, .when) {
+    color: var(--gel);
+}
+/* the bar under the lit name, filling until the light moves on; held, it shows full and faint */
+.cue-sheet .cue {
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--gel);
+    transform-origin: left;
+    animation: cue-run var(--dwell) linear both;
+}
+.cue-sheet .cue[data-held] {
+    animation: none;
+    opacity: 0.35;
+}
+@keyframes cue-run {
+    from {
+        transform: scaleX(0);
+    }
+}
+/* Each job's role, line and link stay in the list for screen readers and no-JS, hidden from sight while the card
+   shows the lit one. The link shows when focused, so the keyboard reaches every job's link in reading order. */
+.cue-sheet .inline-story > :not(.more),
+.cue-sheet .inline-story .more:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.cue-sheet .inline-story .more:focus {
+    display: inline-block;
+    margin: 2px 0 6px;
+}
+.cue-sheet .story-in {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.motion .cue-sheet .story-in {
+    animation: story-in 380ms var(--ease-out);
+}
+@keyframes story-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+.cue-sheet .story .org {
+    font-size: clamp(30px, 2.6vw, 40px);
+}
+.cue-sheet .story .title {
+    font-size: 15px;
+    color: var(--gel);
+}
+.cue-sheet .story .line {
+    font-size: clamp(15px, 1.15vw, 17px);
+    line-height: 1.6;
 }
 
 /* ---------- stage mosaic ---------- */
@@ -306,7 +454,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 22px 12px 10px;
+    padding: 24px 12px 12px;
     font-family: var(--font-sans);
     font-size: 12px;
     background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
@@ -337,7 +485,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px 28px;
-    margin-top: 14px;
+    margin-top: 16px;
     font-family: var(--font-sans);
     font-size: 13px;
     color: var(--dim);
@@ -345,26 +493,33 @@
 .shows-line a {
     text-decoration: none;
 }
+/* every show links out, so its name carries the same hairline underline as the linked "also" items */
 .shows-line b {
     font-family: var(--font-serif);
     font-style: italic;
     font-size: 17px;
     font-weight: 400;
     color: var(--ink);
+    text-decoration: underline 1px var(--faint);
+    text-underline-offset: 5px;
+    transition:
+        color 150ms ease,
+        text-decoration-color 150ms ease;
 }
 .shows-line a:hover b {
     color: var(--gel);
+    text-decoration-color: var(--gel);
 }
 
 /* ---------- off hours ---------- */
 .wall {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: clamp(14px, 1.6vw, 22px);
+    gap: clamp(16px, 1.6vw, 24px);
 }
 .card {
     position: relative;
-    padding: 14px 16px;
+    padding: 16px;
     background: var(--card);
     border: 1px solid var(--line);
     font-family: var(--font-sans);
@@ -403,9 +558,14 @@
 .films li {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: 12px;
     padding: 4px 0;
     border-bottom: 1px solid var(--line);
+}
+/* a long title wraps into even lines rather than leaving one word behind */
+.films li > span {
+    text-wrap: pretty;
 }
 .films .stars {
     color: var(--gel);
@@ -413,35 +573,6 @@
     white-space: nowrap;
 }
 .films small {
-    color: var(--dim);
-}
-.frames {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-top: 12px;
-}
-.frames i {
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    border: 1px dashed var(--faint);
-    font-style: normal;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--dim);
-}
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
-}
-.chips span {
-    padding: 4px 10px;
-    border: 1px dashed var(--faint);
-    border-radius: 999px;
-    font-size: 12px;
     color: var(--dim);
 }
 .now-track {
@@ -535,31 +666,50 @@
         opacity: 1;
         transform: none;
     }
-    /* each job stacks: dates, then name and role, then the line */
-    .ledger {
+    /* the day job: no lamp, hint, bar or card; every job shows its dates, role and line under its name */
+    .cue-sheet {
         grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
     }
-    .job {
-        grid-template-columns: auto minmax(0, 1fr);
-        column-gap: 12px;
-        row-gap: 2px;
-    }
-    .job .when {
-        grid-column: 1 / -1;
-    }
-    .job .leader {
+    .cue-sheet :is(.booth, .hint, .cue, .story) {
         display: none;
     }
-    /* the title and line lay out as the job's own rows, so the long line can't size the title's column */
-    .job .role {
-        display: contents;
+    .cue-sheet .names {
+        grid-area: auto;
     }
-    .job .title {
-        text-align: right;
+    .cue-sheet .names .org,
+    .cue-sheet .names .is-lit button .org,
+    .cue-sheet .names button:hover .org {
+        color: var(--ink);
+        font-size: 24px;
     }
-    .job .line {
-        grid-column: 1 / -1;
-        margin-top: 2px;
+    .cue-sheet .names .when,
+    .cue-sheet .names .is-lit button .when {
+        color: var(--dim);
+    }
+    .cue-sheet .inline-story {
+        display: grid;
+        gap: 4px;
+        padding: 2px 0 16px;
+    }
+    .cue-sheet .inline-story > :not(.more),
+    .cue-sheet .inline-story .more:not(:focus) {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip-path: none;
+        white-space: normal;
+    }
+    .cue-sheet .inline-story .title {
+        margin-bottom: 4px;
+        color: var(--dim);
+    }
+    .cue-sheet .inline-story .more,
+    .cue-sheet .inline-story .more:focus {
+        justify-self: start;
+        margin: 2px 0 0;
     }
     .wall {
         grid-template-columns: minmax(0, 1fr);
@@ -576,17 +726,11 @@
 }
 /* Short laptop screens: tighten the panels so everything still fits one screen. */
 @media (max-height: 780px) and (min-width: 961px) {
-    .frames i {
-        aspect-ratio: 3 / 2;
-    }
-    .job {
-        padding: 3px 0;
-    }
-    .job .line {
-        line-height: 1.3;
+    .cue-sheet .names .org {
+        font-size: 24px;
     }
     .card {
-        padding: 12px 14px;
+        padding: 12px;
     }
     .card h3 {
         font-size: 20px;

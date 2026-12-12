@@ -200,7 +200,7 @@ test("adding a second stint to a job shows both on the home page", async ({ page
     await save(page);
 
     await page.goto("/#dayjob");
-    const row = page.locator("#dayjob .ledger > li").filter({ hasText: "magnet forensics" });
+    const row = page.locator("#dayjob .names > li").filter({ hasText: "magnet forensics" });
     await expect(row.locator(".when > span")).toHaveText(["sep to dec 2021", "jan to apr 2022"]);
 });
 
@@ -213,7 +213,7 @@ test("a stint that ends before it starts is rejected and the date is flagged", a
     await expect(summary).toContainText("Ends before it starts");
     await expect(page.locator("#f-jobs-3-stints-0-end")).toHaveAttribute("aria-invalid", "true");
     await page.goto("/#dayjob");
-    await expect(page.locator("#dayjob .ledger > li").filter({ hasText: "webisoft" }).locator(".when")).toHaveText(
+    await expect(page.locator("#dayjob .names > li").filter({ hasText: "webisoft" }).locator(".when")).toHaveText(
         "2024",
     );
 });

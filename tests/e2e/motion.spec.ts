@@ -273,6 +273,9 @@ test.describe("phone", () => {
         await page.goto("/");
         const strip = page.locator(".mosaic");
         await strip.scrollIntoViewIfNeeded();
+        // Hide the originals again once revealed, so only the copying itself can show a copy's final state.
+        await expect(strip.locator(".rv").first()).toHaveClass(/is-in/);
+        await strip.evaluate((el) => el.querySelectorAll(".rv").forEach((r) => r.classList.remove("is-in")));
         const left = () => strip.evaluate((el) => el.scrollLeft);
         // The drift starts 2.5s after the strip comes into view; leave headroom for a loaded CI machine.
         await expect.poll(left, { timeout: 10_000 }).toBeGreaterThan(10);
@@ -285,6 +288,7 @@ test.describe("phone", () => {
             true,
         );
         expect(await copies.evaluateAll((els) => els.every((el) => el.tabIndex < 0))).toBe(true);
+        await expect(page.locator("[data-copy].rv:not(.is-in), [data-copy] .rv:not(.is-in)")).toHaveCount(0);
 
         // A press stops it where it is.
         await strip.dispatchEvent("pointerdown");
@@ -313,6 +317,18 @@ test("loader covers the page, then lifts after 1.5s", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".loader")).toBeVisible();
     await expect(page.locator(".loader")).toBeHidden({ timeout: 5000 });
+});
+
+test("the loader stays up once lifted when reduced motion is turned on and off again", async ({ page }) => {
+    await page.goto("/");
+    const loader = page.locator(".loader");
+    await expect(loader).toBeHidden({ timeout: 5000 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator("html")).not.toHaveClass(/motion/);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    // A replayed curtain covers the page for 1.5s before lifting again, so a waiting assertion would miss it.
+    await page.waitForTimeout(300);
+    expect(await loader.isVisible()).toBe(false);
 });
 
 test("turning reduced motion on mid-visit stops the motion, and turning it off starts it again", async ({ page }) => {

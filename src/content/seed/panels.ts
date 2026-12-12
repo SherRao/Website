@@ -34,7 +34,7 @@ export const panels: Panels = {
                 title: "konfer",
                 years: "2024 to now",
                 role: "founder & ceo",
-                note: "a canadian event, software, and initiatives consultancy that plans and runs hackathons, conferences, networking nights and yacht parties; the team behind spurhacks.",
+                note: "an event and software consultancy: hackathons, conferences and yacht parties.",
                 url: "https://konfer.ca",
                 art: {
                     kind: "photo",
@@ -58,7 +58,7 @@ export const panels: Panels = {
                 title: "hawkhacks",
                 years: "2021 to 2025",
                 role: "founder & president",
-                note: "laurier's hackathon: 750 attendees in 2022 and 1,289 in 2024 - the 2nd-largest in-person student run hackathon",
+                note: "laurier's hackathon: 750 people in 2022, 1,289 in 2024, the 2nd-largest student-run.",
                 url: "https://hawkhacks.ca",
                 art: {
                     kind: "photo",

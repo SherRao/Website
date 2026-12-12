@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.14.0](https://github.com/SherRao/Website/compare/v0.13.4...v0.14.0) (2026-12-12)
+
+
+### Features
+
+* **day-job:** light one job at a time with the followspot, walking the list on a cue ([#206](https://github.com/SherRao/Website/issues/206)) ([685b97e](https://github.com/SherRao/Website/commit/685b97e46be7381f0fdff8dbc9548b90d39356ed))
+* **nav:** add a section menu for the small layout ([#203](https://github.com/SherRao/Website/issues/203)) ([e1a59af](https://github.com/SherRao/Website/commit/e1a59aff59e48b57efd7aaad0ca473ff3a213183))
+* **nav:** number say hi and the resume after the chapters ([#207](https://github.com/SherRao/Website/issues/207)) ([d788e06](https://github.com/SherRao/Website/commit/d788e06908bb4045209f231f8e4c009d0ff94429))
+
+
+### Bug Fixes
+
+* **loader:** stop the loader replaying when reduced motion is turned off ([#209](https://github.com/SherRao/Website/issues/209)) ([8370273](https://github.com/SherRao/Website/commit/8370273a9d38fe54a0a4f7ac9d3e2deef5f3c700))
+* **off-hours:** keep each film's year on the line with its title ([#199](https://github.com/SherRao/Website/issues/199)) ([56225bf](https://github.com/SherRao/Website/commit/56225bf21dc5debdf53055615202fd120fdd6874))
+* **styles:** fit the day job ledger on 800 to 880px tall laptop screens ([#198](https://github.com/SherRao/Website/issues/198)) ([012536b](https://github.com/SherRao/Website/commit/012536b7aa6f966bcff14208b130136d759faf94))
+* **styles:** line the nav and cover up with the chapters' column ([#202](https://github.com/SherRao/Website/issues/202)) ([b65db8e](https://github.com/SherRao/Website/commit/b65db8e5ed2554efed7e9863acb4738ac20b8002))
+
+
+### Documentation
+
+* **content:** shorten three work notes so each fits two lines ([#193](https://github.com/SherRao/Website/issues/193)) ([8e97d6e](https://github.com/SherRao/Website/commit/8e97d6ee3b95d026b297e05e5ce34217b60a9c0d))
+* **content:** shorten two cover credits so all five fit one line ([#194](https://github.com/SherRao/Website/issues/194)) ([3c3bb99](https://github.com/SherRao/Website/commit/3c3bb99406a52b6d6eb3e06f4c648e0fd755c22a))
+
 ## [0.13.4](https://github.com/SherRao/Website/compare/v0.13.3...v0.13.4) (2026-12-10)
 
 

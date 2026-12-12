@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Blank, Counter, KaraokeScore, PageInMiniature, SharedTaste, TabSplit } from "@/components/artworks";
-import { Ledger } from "@/components/DayJob";
+import { CueSheet } from "@/components/DayJob";
 import { DoorSpot } from "@/components/DoorSpot";
 import { Drift } from "@/components/Drift";
 import { Nav } from "@/components/Nav";
@@ -18,6 +18,7 @@ import { fillGlance, nameWords, shownJobs, splitProducts } from "@/content/selec
 import { getFilms, letterboxdProfile } from "@/lib/letterboxd";
 import { linkTarget, newTab } from "@/lib/links";
 import { release } from "@/lib/release";
+import { ui } from "@/ui-text";
 
 /** A product's museum label. */
 const label = (p: Product) => ({ title: p.name, years: p.years, role: p.role, tag: p.tag, note: p.what, url: p.url });
@@ -68,7 +69,7 @@ const founderArt = ({ art }: FounderWork) => {
     }
     if (art?.kind === "counter")
         return <Counter to={art.to} prefix={art.prefix} suffix={art.suffix} label={art.label} />;
-    return <Blank text="no artwork yet" />;
+    return <Blank text={ui.home.noArtwork} />;
 };
 
 const Home = async () => {
@@ -96,6 +97,7 @@ const Home = async () => {
                 name={profile.name}
                 sections={panelIds.map((id) => ({
                     id,
+                    n: panels[id].n,
                     title: panels[id].title,
                 }))}
             />
@@ -134,7 +136,7 @@ const Home = async () => {
                 <SnapPoint />
 
                 <Panel id="dayjob" {...panels.dayjob}>
-                    <Ledger jobs={shownJobs(jobs)} />
+                    <CueSheet jobs={shownJobs(jobs)} />
                 </Panel>
 
                 <Panel id="engineer" {...panels.engineer}>
@@ -142,14 +144,14 @@ const Home = async () => {
                         {featured.map((p, i) => (
                             <Work
                                 key={p.id}
-                                art={ART[p.id]?.(chapters) ?? <Blank text="no artwork yet" />}
+                                art={ART[p.id]?.(chapters) ?? <Blank text={ui.home.noArtwork} />}
                                 {...label(p)}
                                 delay={i * 120}
                             />
                         ))}
                     </div>
                     <div className="also-chips">
-                        <span className="label-s">also built</span>
+                        <span className="label-s">{ui.home.alsoBuilt}</span>
                         {otherProducts.map((p) => (
                             <Chip key={p.id} href={p.url}>
                                 {p.name}
@@ -159,7 +161,7 @@ const Home = async () => {
                     </div>
                     {writing.length > 0 && (
                         <div className="also-chips also-wrote">
-                            <span className="label-s">papers written</span>
+                            <span className="label-s">{ui.home.papersWritten}</span>
                             {writing.map((w, i) => (
                                 // The short title shows; the full title is the hover text and follows it for screen
                                 // readers, so the accessible name still starts with the visible text.
@@ -207,14 +209,14 @@ const Home = async () => {
 
                 <Panel id="founder" {...panels.founder}>
                     <div className="row" data-cols={founder.works.length + 1 >= 4 ? "4" : "3"}>
-                        <Work art={<Blank text="not yet on view" />} {...founder.stealth} delay={0} />
+                        <Work art={<Blank text={ui.home.notOnView} />} {...founder.stealth} delay={0} />
                         {founder.works.map((w, i) => (
                             <Work key={i} {...w} art={founderArt(w)} delay={(i + 1) * 120} />
                         ))}
                     </div>
                     {founder.alsoLed.length > 0 && (
                         <div className="also-chips">
-                            <span className="label-s">also led</span>
+                            <span className="label-s">{ui.home.alsoLed}</span>
                             {founder.alsoLed.map((o, i) => (
                                 <Chip key={i} href={o.url} title={o.note}>
                                     {o.name}
@@ -234,13 +236,14 @@ const Home = async () => {
                 <section className="panel door" id="hi" aria-labelledby="hi-title">
                     <DoorSpot />
                     <div>
+                        <span className="label-s door-n">{ui.nav.sayHiN}.</span>
                         <h2 className="label-s" id="hi-title">
-                            say hi, and the house lights come up
+                            {ui.door.heading}
                         </h2>
                         <a className="door-mail display" href={`mailto:${profile.email}`}>
                             {profile.email}
                         </a>
-                        <nav aria-label="Elsewhere">
+                        <nav aria-label={ui.door.elsewhere}>
                             {socials.map((s, i) => (
                                 <a key={i} href={s.href} {...linkTarget(s.href)}>
                                     {s.label}
@@ -249,11 +252,11 @@ const Home = async () => {
                             {/* /resume is a route handler that redirects to the PDF, not a page, so it needs a full load. */}
                             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
                             <a href="/resume" {...newTab}>
-                                resume
+                                {ui.resume}
                             </a>
                         </nav>
                         <p className="fine label-s">
-                            <span className="credit">designed and built by {profile.name}.</span>
+                            <span className="credit">{ui.door.credit(profile.name)}</span>
                             <a className="release" href={release.url} {...newTab}>
                                 {release.tag}
                             </a>

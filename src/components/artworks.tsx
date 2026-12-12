@@ -1,4 +1,5 @@
 import { countText } from "@/lib/count";
+import { ui } from "@/ui-text";
 
 // Minimal artworks for the gallery works. They render their finished state; motion (count-ups, tab's two states,
 // kabo's levels) only runs when the visitor hasn't asked for reduced motion.
@@ -38,7 +39,7 @@ const Caption = ({ children }: { children: string }) => (
 );
 
 export const TabSplit = () => (
-    <div className="piece piece--tab" role="img" aria-label="Tab settling a four-person trip: six payments become two">
+    <div className="piece piece--tab" role="img" aria-label={ui.artworks.tab.label}>
         <svg viewBox="0 0 400 400" aria-hidden="true">
             <text
                 x="200"
@@ -49,15 +50,15 @@ export const TabSplit = () => (
                 fontWeight="700"
                 fontSize="56"
             >
-                tab.
+                {ui.artworks.tab.wordmark}
             </text>
             <g className="tabp-pair">
                 {PAIRWISE.map(Line)}
-                <Caption>6 payments</Caption>
+                <Caption>{ui.artworks.tab.pairwise}</Caption>
             </g>
             <g className="tabp-tab">
                 {WITH_TAB.map(Line)}
-                <Caption>2 payments with tab</Caption>
+                <Caption>{ui.artworks.tab.withTab}</Caption>
             </g>
             {(Object.keys(NODES) as Node[]).map((n) => (
                 <g key={n}>
@@ -113,10 +114,10 @@ export const Wave = ({ bars = 32 }: { bars?: number }) => (
 
 /** Kabo scoring a karaoke line: the score counts up when revealed, over a live level meter. */
 export const KaraokeScore = ({ score }: { score: number }) => (
-    <div className="piece piece--kabo" role="img" aria-label={`Kabo scoring a karaoke line: ${score} out of 100`}>
+    <div className="piece piece--kabo" role="img" aria-label={ui.artworks.kabo.label(score)}>
         <div className="kabo" aria-hidden="true">
-            <span className="kabo-cap">pitch + lyrics</span>
-            <span className="kabo-score" data-count={score} data-prefix="" data-suffix="">
+            <span className="kabo-cap">{ui.artworks.kabo.caption}</span>
+            <span className="kabo-score" data-count={score}>
                 {score}
             </span>
             <Wave bars={24} />
@@ -131,8 +132,8 @@ const LISTENERS = { you: 80, sam: 320 } as const;
 
 /** MuSpace: two listeners joined by the albums they share. */
 export const SharedTaste = () => (
-    <div className="piece" role="img" aria-label="Two listeners joined by the two albums they both love">
-        <svg viewBox="0 0 400 400" aria-hidden="true" className="mu">
+    <div className="piece" role="img" aria-label={ui.artworks.sharedTaste.label}>
+        <svg viewBox="0 0 400 400" aria-hidden="true">
             {ALBUMS.map((y, i) =>
                 (Object.keys(LISTENERS) as (keyof typeof LISTENERS)[])
                     .filter((who) => SHARED.has(i) || (who === "you" ? i === 0 : i === 3))
@@ -166,7 +167,7 @@ export const SharedTaste = () => (
                 </g>
             ))}
             <text x={200} y={364} textAnchor="middle" className="mu-cap">
-                2 albums in common
+                {ui.artworks.sharedTaste.caption}
             </text>
         </svg>
     </div>
@@ -178,11 +179,7 @@ const HERE = 1;
 
 /** This website: the page in miniature, a stack of the chapter panels in page order, with the one you're looking at lit. */
 export const PageInMiniature = ({ chapters }: { chapters: { n: string; title: string }[] }) => (
-    <div
-        className="piece"
-        role="img"
-        aria-label={`This page in miniature: ${chapters.length} panels, with ${chapters[HERE].title} lit`}
-    >
+    <div className="piece" role="img" aria-label={ui.artworks.miniature.label(chapters.length, chapters[HERE].title)}>
         <svg viewBox="0 0 400 400" aria-hidden="true" className="mini">
             {chapters.map(({ n, title }, i) => (
                 <g
@@ -196,7 +193,7 @@ export const PageInMiniature = ({ chapters }: { chapters: { n: string; title: st
                 </g>
             ))}
             <text x={200} y={384} textAnchor="middle" className="mini-cap">
-                you are here
+                {ui.artworks.miniature.caption}
             </text>
         </svg>
     </div>

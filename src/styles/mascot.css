@@ -113,9 +113,21 @@
 .card-spot {
     position: absolute;
     top: 12px;
-    right: 14px;
+    right: 16px;
     height: 56px;
     width: auto;
+}
+
+/* ---------- on the day job panel: beside the list of names ----------
+   DayJob.tsx aims it at the lit name through --aim and --reach; with motion on, the beam stretches as it turns. */
+.sheet-spot {
+    height: clamp(88px, 13vh, 124px);
+    width: auto;
+}
+.motion .sheet-spot .fs-beam {
+    transition:
+        opacity 600ms var(--ease-out),
+        transform 600ms var(--ease-out);
 }
 
 /* ---------- on the say hi panel: huge, rising from below the screen's bottom edge ----------

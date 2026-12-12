@@ -3,7 +3,7 @@
 // has to feed it Lenis's numbers and carry out its answers.
 
 /** A movement smaller than this share of the screen is an accident, and settles back where it started. */
-export const THRESHOLD = 0.02;
+const THRESHOLD = 0.02;
 
 /** The index of the snap point closest to `y`. */
 export const nearest = (points: number[], y: number) =>

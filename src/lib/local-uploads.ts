@@ -25,7 +25,7 @@ export const localUploadsEnabled = () => !blobConfigured() && contentSource() ==
 /** How the editor uploads files on this deployment. */
 export const uploadMode = (): UploadMode => (blobUploadsEnabled() ? "blob" : localUploadsEnabled() ? "local" : "off");
 
-export const putLocal = (pathname: string, type: string, bytes: Uint8Array) => {
+const putLocal = (pathname: string, type: string, bytes: Uint8Array) => {
     files().set(pathname, { type, bytes });
     return `/uploads/${pathname}`;
 };

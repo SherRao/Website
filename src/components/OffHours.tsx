@@ -1,11 +1,12 @@
 import type { Film, Panels, Placeholder } from "@/content/types";
 import { ListeningCard } from "./ListeningCard";
 import { newTab } from "@/lib/links";
+import { ui } from "@/ui-text";
 
 /** A film's rating as stars, read out as a whole. Letterboxd has no zero rating, so 0 means unrated and shows nothing. */
 export const Stars = ({ rating }: { rating: number }) =>
     rating > 0 ? (
-        <span className="stars" role="img" aria-label={`${rating} out of 5 stars`}>
+        <span className="stars" role="img" aria-label={ui.offHours.stars(rating)}>
             {"★".repeat(Math.floor(rating)) + (rating % 1 ? "½" : "")}
         </span>
     ) : null;
@@ -17,7 +18,7 @@ const Filled = ({ item, children }: { item: Placeholder; children?: React.ReactN
             <p>{item.hint}</p>
             {children}
             <p>
-                <span className="needed">coming soon</span>
+                <span className="needed">{ui.offHours.comingSoon}</span>
             </p>
         </>
     ) : (
@@ -27,7 +28,7 @@ const Filled = ({ item, children }: { item: Placeholder; children?: React.ReactN
                 <>
                     {" "}
                     <a href={item.url} {...newTab}>
-                        more ↗
+                        {ui.offHours.more}
                     </a>
                 </>
             )}
@@ -40,30 +41,26 @@ export const OffHours = ({ films, offHours, letterboxd }: OffHoursProps) => (
     <div className="wall">
         <ListeningCard hint={offHours.listening.hint} />
         <div className="card" data-span="2">
-            <span className="label-s">in the band</span>
-            <h3>music i make</h3>
+            <span className="label-s">{ui.offHours.making.label}</span>
+            <h3>{ui.offHours.making.title}</h3>
             <Filled item={offHours.making} />
         </div>
         <div className="card" data-span="2">
-            <span className="label-s">through the lens</span>
-            <h3>photography</h3>
-            <Filled item={offHours.photography}>
-                <div className="frames" aria-hidden="true">
-                    <i>photo</i>
-                    <i>photo</i>
-                    <i>photo</i>
-                    <i>photo</i>
-                </div>
-            </Filled>
+            <span className="label-s">{ui.offHours.photography.label}</span>
+            <h3>{ui.offHours.photography.title}</h3>
+            <Filled item={offHours.photography} />
         </div>
         <a className="card" data-span="3" href={letterboxd} {...newTab}>
-            <span className="label-s">last watched</span>
-            <h3>films</h3>
+            <span className="label-s">{ui.offHours.films.label}</span>
+            <h3>{ui.offHours.films.title}</h3>
             <ul className="films">
                 {films.slice(0, 8).map((f, i) => (
                     <li key={i}>
                         <span>
-                            {f.title} <small>{f.year}</small>
+                            {/* A no-break space keeps the year with the title's last word, so it never wraps alone. */}
+                            {f.title}
+                            {"\u00a0"}
+                            <small>{f.year}</small>
                         </span>
                         <Stars rating={f.rating} />
                     </li>
@@ -71,14 +68,10 @@ export const OffHours = ({ films, offHours, letterboxd }: OffHoursProps) => (
             </ul>
         </a>
         <div className="card" data-span="3">
-            <span className="label-s">in the kitchen</span>
-            <h3>cooking</h3>
+            <span className="label-s">{ui.offHours.cooking.label}</span>
+            <h3>{ui.offHours.cooking.title}</h3>
             <Filled item={offHours.cooking}>
-                <div className="chips">
-                    {offHours.cooking.prompts.map((p, i) => (
-                        <span key={i}>{p}</span>
-                    ))}
-                </div>
+                {offHours.cooking.prompts.length > 0 && <p>{offHours.cooking.prompts.join(", ")}</p>}
             </Filled>
         </div>
     </div>
