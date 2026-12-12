@@ -138,7 +138,8 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    /* safe: if a body is ever taller than its room, it runs off the bottom instead of up into the chapter head */
+    justify-content: safe center;
 }
 
 /* ---------- cover ---------- */
