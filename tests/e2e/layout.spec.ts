@@ -297,27 +297,6 @@ test.describe("large screen panels", () => {
         await expect(page.locator(".glance > div")).toHaveText(/a new company\s*in stealth/);
     });
 
-    for (const viewport of [
-        { width: 1440, height: 900 },
-        { width: 390, height: 844 },
-    ]) {
-        test(`each film takes one line and keeps its year at ${viewport.width}px`, async ({ page }) => {
-            await page.setViewportSize(viewport);
-            await page.goto("/");
-            const rows = page.locator("#off .films li");
-            await rows
-                .first()
-                .locator(".film-title")
-                .evaluate((el) => (el.textContent = "a very long title ".repeat(10)));
-            const heights = await rows.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
-            expect(new Set(heights.map(Math.round)).size).toBe(1);
-            expect(heights[0]).toBeLessThan(40);
-            const card = (await page.locator("#off .films").boundingBox())!;
-            const year = (await rows.first().locator("small").boundingBox())!;
-            expect(year.x + year.width).toBeLessThanOrEqual(card.x + card.width);
-        });
-    }
-
     test("off hours shows its five cards with placeholders and films", async ({ page }) => {
         await page.goto("/");
         await expect(page.locator("#off .card")).toHaveCount(5);
@@ -677,3 +656,24 @@ test.describe("phone", () => {
         });
     }
 });
+
+for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+]) {
+    test(`each film takes one line and keeps its year at ${viewport.width}px`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await page.goto("/");
+        const rows = page.locator("#off .films li");
+        await rows
+            .first()
+            .locator(".film-title")
+            .evaluate((el) => (el.textContent = "a very long title ".repeat(10)));
+        const heights = await rows.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+        expect(Math.max(...heights)).toBeLessThan(40);
+        await expect(rows.first().locator(".watched")).toBeVisible({ visible: viewport.width > 960 });
+        const card = (await page.locator("#off .films").boundingBox())!;
+        const year = (await rows.first().locator("small").boundingBox())!;
+        expect(year.x + year.width).toBeLessThanOrEqual(card.x + card.width);
+    });
+}

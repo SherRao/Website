@@ -567,6 +567,9 @@
     border-bottom: 1px solid var(--line);
     white-space: nowrap;
 }
+.films li:last-child {
+    border-bottom: 0;
+}
 .films .watched,
 .films small {
     font-family: var(--font-mono);
@@ -595,7 +598,6 @@
     min-width: 6.2em;
     color: var(--gel);
     letter-spacing: 1px;
-    white-space: nowrap;
 }
 .now-track {
     display: grid;
@@ -737,7 +739,11 @@
         grid-template-columns: minmax(0, 1fr);
     }
     .films li {
-        gap: 10px;
+        gap: 8px;
+    }
+    /* the titles need the room */
+    .films .watched {
+        display: none;
     }
     .card[data-span="2"],
     .card[data-span="3"] {
