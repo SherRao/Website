@@ -557,31 +557,45 @@
     list-style: none;
     margin: 12px 0 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(4, auto);
 }
+/* one film to a line: when it was watched, what it was, what it got */
 .films li {
     display: flex;
-    justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
+    gap: 16px;
     padding: 4px 0;
     border-bottom: 1px solid var(--line);
+    white-space: nowrap;
 }
-/* a long title wraps into even lines rather than leaving one word behind */
-.films li > span {
-    text-wrap: pretty;
+.films .watched,
+.films small {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--dim);
 }
+.films .watched {
+    flex: none;
+    min-width: 6ch;
+}
+.films .film {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    margin-right: auto;
+}
+.films .film-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* wide enough for five stars, so ratings line up on their first star */
 .films .stars {
+    flex: none;
+    min-width: 6.2em;
     color: var(--gel);
     letter-spacing: 1px;
     white-space: nowrap;
-}
-.films small {
-    color: var(--dim);
 }
 .now-track {
     display: grid;
@@ -722,10 +736,8 @@
     .wall {
         grid-template-columns: minmax(0, 1fr);
     }
-    .films {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: none;
-        grid-auto-flow: row;
+    .films li {
+        gap: 10px;
     }
     .card[data-span="2"],
     .card[data-span="3"] {
@@ -739,6 +751,9 @@
     }
     .card {
         padding: 12px;
+    }
+    .films li {
+        padding: 3px 0;
     }
     .card h3 {
         font-size: 20px;

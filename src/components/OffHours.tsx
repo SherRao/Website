@@ -56,11 +56,16 @@ export const OffHours = ({ films, offHours, letterboxd }: OffHoursProps) => (
             <ul className="films">
                 {films.slice(0, 8).map((f, i) => (
                     <li key={i}>
-                        <span>
-                            {/* A no-break space keeps the year with the title's last word, so it never wraps alone. */}
-                            {f.title}
-                            {"\u00a0"}
-                            <small>{f.year}</small>
+                        <span className="watched">
+                            <span className="sr-only">watched </span>
+                            {f.watched}
+                        </span>
+                        <span className="film">
+                            {/* Only the name is cut short when the row is too narrow, so the year always shows. */}
+                            <span className="film-title" title={f.title}>
+                                {f.title}
+                            </span>
+                            {f.year > 0 && <small>’{String(f.year).slice(-2)}</small>}
                         </span>
                         <Stars rating={f.rating} />
                     </li>
