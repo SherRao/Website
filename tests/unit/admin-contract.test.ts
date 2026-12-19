@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import {
     CONTRACT_VERSION,
@@ -268,5 +270,20 @@ describe("the admin contract", () => {
             // A refusal has field errors, never warnings.
             expectTypeOf<Extract<SectionSaveResult, { ok: false }>>().not.toHaveProperty("warnings");
         });
+    });
+});
+
+// SherRao/admin owns the contract; every repo keeps a byte-for-byte copy, so the whole file's hash is pinned here.
+const CONTRACT_SHA256 = "a751b25b3e694d357beae8bee9913312aa33a24a0acf9cdabcf3c0f5dd86093a";
+
+describe("contract file", () => {
+    it("is byte-for-byte the copy owned by SherRao/admin", () => {
+        const file = readFileSync(new URL("../../src/lib/admin-contract.ts", import.meta.url));
+        const hash = createHash("sha256").update(file).digest("hex");
+        expect(
+            hash,
+            "src/lib/admin-contract.ts differs from the pinned copy. SherRao/admin owns the contract: make the change " +
+                "there, then copy the whole file from SherRao/admin and update CONTRACT_SHA256 here.",
+        ).toBe(CONTRACT_SHA256);
     });
 });

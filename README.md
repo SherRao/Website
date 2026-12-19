@@ -69,7 +69,7 @@ Locally, with `CONTENT_SOURCE=fixtures` and no `BLOB_READ_WRITE_TOKEN`, edits an
 
 ### Content API
 
-The standalone admin app reads and edits content through a signed API under `/api/admin/v1/` (see `openspec/changes/extract-content-admin/`). Every request carries `x-admin-timestamp` (Unix seconds) and `x-admin-signature`, an HMAC-SHA256 over the method, path and query, timestamp and the body's SHA-256, made with one of the secrets in `ADMIN_API_SECRETS`. Requests more than five minutes off the site's clock are refused. With no secret set, every request is refused. The signing code is in `src/lib/admin-contract.ts`, and the admin app keeps a byte-for-byte copy of it.
+The standalone admin app reads and edits content through a signed API under `/api/admin/v1/` (see `openspec/changes/extract-content-admin/`). Every request carries `x-admin-timestamp` (Unix seconds) and `x-admin-signature`, an HMAC-SHA256 over the method, path and query, timestamp and the body's SHA-256, made with one of the secrets in `ADMIN_API_SECRETS`. Requests more than five minutes off the site's clock are refused. With no secret set, every request is refused. The signing code is in `src/lib/admin-contract.ts`, which is owned by SherRao/admin and copied byte for byte into this repo. Never edit it here: change it in SherRao/admin first, then copy the whole file and update the pinned hash in `tests/unit/admin-contract.test.ts`.
 
 To rotate a secret without downtime:
 
