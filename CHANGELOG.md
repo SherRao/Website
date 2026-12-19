@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.2](https://github.com/SherRao/Website/compare/v0.14.1...v0.14.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **off-hours:** list each film on one line ([#213](https://github.com/SherRao/Website/issues/213)) ([603d0f0](https://github.com/SherRao/Website/commit/603d0f04b6e2a6c4e7d6d4deabb909ccb74918ad))
+
 ## [0.14.1](https://github.com/SherRao/Website/compare/v0.14.0...v0.14.1) (2026-12-12)
 
 
