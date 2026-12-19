@@ -15,7 +15,7 @@ export const panels: Panels = {
         stage: {
             n: "iii",
             title: "the stage",
-            text: "spurhacks 2025 went from nothing to 1,400+ people in three months: four floors of the old blackberry campus, 291 projects, $100k+ in prizes and a $350k+ budget. i directed it, and at every ceremony i was the stage and production manager, running the cues, the av and the clock.",
+            text: "spurhacks 2025 took three months to put together. it drew 1,400+ people to four floors of the old blackberry campus, with 291 projects, $100k+ in prizes and a $350k+ budget. i directed it, and at every ceremony i was the stage and production manager, running the cues, the av and the clock.",
         },
         founder: {
             n: "iv",
@@ -73,7 +73,7 @@ export const panels: Panels = {
                 name: "computing councils of canada",
                 role: "co-founder & director of systems administration",
                 years: "oct 2020 to mar 2023",
-                note: "one of the founding members of a new non-profit, involved in every department to make sure the infrastructure was in place and the work got done. my main areas were communications and marketing, and systems administration and development, day to day.",
+                note: "one of the founding members of a new non-profit. i worked across every department to get the infrastructure in place and the work done. day to day, my main areas were communications, marketing, and systems administration and development.",
             },
             { name: "laurier computing society", role: "president", years: "2020 to 2024" },
             { name: "brainstorm academy", role: "program coordinator", years: "2022 to 2023" },
