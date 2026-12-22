@@ -6,11 +6,15 @@
  * keeps a byte-for-byte copy of this file, so it imports nothing but Node's crypto: no site types, no site config.
  * Both copies are pinned by the same known-answer signature test, so a drift fails a test on either side.
  *
- * Breaking changes get a new `/vN/` path prefix and a new CONTRACT_VERSION.
+ * Breaking changes get a new `/vN/` path prefix and a new CONTRACT_VERSION. Optional additions, like a manifest's
+ * `reports`, keep the version: a side that doesn't know one ignores it.
  */
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-/** The contract version a site reports in its manifest. An admin marks a site with any other version unavailable. */
+/**
+ * The contract version a site reports in its manifest. An admin marks a site with any other version unavailable.
+ * Optional additions keep it, so a site that doesn't use them needs no change.
+ */
 export const CONTRACT_VERSION = 1;
 
 // Layout: how a site's sections are edited. Plain data, so it travels as JSON.
@@ -122,6 +126,26 @@ export type UploadMode = "blob" | "local" | "off";
 /** A list the admin can build from loaded sections, like every object marked `assumed: true`. */
 export type Flag = { key: string; title: string; description: string };
 
+/** A read-only report a site offers: counts, lists, or both. Its key is lowercase letters, digits and dashes. */
+export type ReportInfo = { key: string; title: string; description: string };
+
+/** One figure, already formatted by the site, like { label: "Accounts", value: "1,204", hint: "+31 in 7 days" }. */
+export type ReportStat = { label: string; value: string; hint?: string };
+
+/** A cell is text, or text linking to an absolute URL. The admin links it only on the site's own origin. */
+export type ReportCell = string | { text: string; href: string };
+
+export type ReportColumn = { label: string; align?: "start" | "end" };
+
+/**
+ * GET /reports/:key?limit&offset. The figures come with every page; the table, if any, holds one page of rows, each
+ * with one cell per column. `hasMore` says whether another page of rows exists.
+ */
+export type ReportPage = {
+    stats: ReportStat[];
+    table: { columns: ReportColumn[]; rows: ReportCell[][]; hasMore: boolean } | null;
+};
+
 /** GET /manifest */
 export type Manifest = {
     contract: number;
@@ -131,6 +155,8 @@ export type Manifest = {
     flags: Flag[];
     saving: { enabled: true } | { enabled: false; reason: string };
     uploadMode: UploadMode;
+    /** Optional: a site with nothing to report leaves it out. */
+    reports?: ReportInfo[];
 };
 
 /**
