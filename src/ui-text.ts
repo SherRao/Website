@@ -43,7 +43,7 @@ export const ui = {
         visit: (org: string) => `visit ${org} →`,
     },
     door: {
-        heading: "say hi, and the house lights come up",
+        heading: "get in touch",
         elsewhere: "Elsewhere",
         credit: (name: string) => `designed and built by ${name}.`,
     },

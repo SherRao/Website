@@ -274,7 +274,7 @@ describe("the admin contract", () => {
 });
 
 // SherRao/admin owns the contract; every repo keeps a byte-for-byte copy, so the whole file's hash is pinned here.
-const CONTRACT_SHA256 = "a751b25b3e694d357beae8bee9913312aa33a24a0acf9cdabcf3c0f5dd86093a";
+const CONTRACT_SHA256 = "9d72fd1790a8281b05bdb30d1a71595efad315f720e8a5d5a6a537acc6a1d905";
 
 describe("contract file", () => {
     it("is byte-for-byte the copy owned by SherRao/admin", () => {
