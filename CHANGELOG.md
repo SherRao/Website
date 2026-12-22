@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.14.3](https://github.com/SherRao/Website/compare/v0.14.2...v0.14.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **copy:** rewrite four lines that read as AI-generated ([#215](https://github.com/SherRao/Website/issues/215)) ([34e1d7d](https://github.com/SherRao/Website/commit/34e1d7dcbc4e496cdfc14c92fefdaeaba7045e07))
+
+
+### Miscellaneous Chores
+
+* **contract:** update the admin contract copy for reports ([#221](https://github.com/SherRao/Website/issues/221)) ([7c8a8e0](https://github.com/SherRao/Website/commit/7c8a8e0e3bc7958b4381878935c06b2e151c26df))
+* **deps:** bump @electric-sql/pglite from 0.6.1 to 0.6.3 ([#217](https://github.com/SherRao/Website/issues/217)) ([7a77e96](https://github.com/SherRao/Website/commit/7a77e965eb7b8293ffaf56f236bb1e802d5486c3))
+* **deps:** bump @playwright/test from 1.65.2 to 1.66.1 ([#218](https://github.com/SherRao/Website/issues/218)) ([74bc1d8](https://github.com/SherRao/Website/commit/74bc1d8109fe6824bc263958ad0ee8019e8b13e6))
+* **deps:** bump next from 16.5.0 to 16.5.2 ([#219](https://github.com/SherRao/Website/issues/219)) ([94fbf18](https://github.com/SherRao/Website/commit/94fbf185d4c1bce88fb35726ef3a105a573b7651))
+* **deps:** bump tsx from 4.23.15 to 4.23.16 ([#216](https://github.com/SherRao/Website/issues/216)) ([83df4f6](https://github.com/SherRao/Website/commit/83df4f61f4328ea93bb91f15b153ce84da318224))
+* **deps:** bump vite from 8.3.4 to 8.4.4 ([#212](https://github.com/SherRao/Website/issues/212)) ([32dee41](https://github.com/SherRao/Website/commit/32dee4123a9e57e113edd3c324814e7bdc51a4c6))
+
 ## [0.14.2](https://github.com/SherRao/Website/compare/v0.14.1...v0.14.2) (2026-12-19)
 
 
