@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.14.4](https://github.com/SherRao/Website/compare/v0.14.3...v0.14.4) (2026-12-25)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @vercel/blob from 2.9.0 to 3.0.0 ([#227](https://github.com/SherRao/Website/issues/227)) ([e2cddea](https://github.com/SherRao/Website/commit/e2cddea55f87098ca597306052ed5f7a587b8e7d))
+* **deps:** bump es-toolkit from 1.52.0 to 1.54.0 ([#224](https://github.com/SherRao/Website/issues/224)) ([8a0a4e5](https://github.com/SherRao/Website/commit/8a0a4e5ae65f4588e1a7dbfa134a13073e3c9866))
+* **deps:** bump lenis from 1.3.30 to 1.3.32 ([#226](https://github.com/SherRao/Website/issues/226)) ([b52c3ed](https://github.com/SherRao/Website/commit/b52c3edea884dc9e97c3de3e00e798689b44c1d9))
+* **deps:** bump lint-staged from 17.7.0 to 17.7.1 ([#228](https://github.com/SherRao/Website/issues/228)) ([0e4e569](https://github.com/SherRao/Website/commit/0e4e5694e88b1a169bcdc450237a27d413634ed5))
+* **deps:** bump oxfmt from 0.81.0 to 0.83.0 ([#229](https://github.com/SherRao/Website/issues/229)) ([fb93777](https://github.com/SherRao/Website/commit/fb93777bb86fd7d26fbff2fcc80d202c6f425f5a))
+* **deps:** bump oxlint from 1.96.0 to 1.98.0 ([#230](https://github.com/SherRao/Website/issues/230)) ([2827dd0](https://github.com/SherRao/Website/commit/2827dd07e499663d7de05558d4a79f16cbce9df6))
+
 ## [0.14.3](https://github.com/SherRao/Website/compare/v0.14.2...v0.14.3) (2026-12-22)
 
 
