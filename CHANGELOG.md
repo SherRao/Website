@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.5](https://github.com/SherRao/Website/compare/v0.14.4...v0.14.5) (2026-12-26)
+
+
+### Miscellaneous Chores
+
+* **admin:** copy the contract that lets a figure name a report ([#231](https://github.com/SherRao/Website/issues/231)) ([0594efb](https://github.com/SherRao/Website/commit/0594efbc573990dc870efc0b0438afd12cd27094))
+
 ## [0.14.4](https://github.com/SherRao/Website/compare/v0.14.3...v0.14.4) (2026-12-25)
 
 
