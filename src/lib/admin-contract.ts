@@ -129,8 +129,12 @@ export type Flag = { key: string; title: string; description: string };
 /** A read-only report a site offers: counts, lists, or both. Its key is lowercase letters, digits and dashes. */
 export type ReportInfo = { key: string; title: string; description: string };
 
-/** One figure, already formatted by the site, like { label: "Accounts", value: "1,204", hint: "+31 in 7 days" }. */
-export type ReportStat = { label: string; value: string; hint?: string };
+/**
+ * One figure, already formatted by the site, like { label: "Accounts", value: "1,204", hint: "+31 in 7 days" }.
+ * `report` is the key of another of the site's reports, which the admin opens from the figure. A key the manifest
+ * doesn't list leaves the figure without a link.
+ */
+export type ReportStat = { label: string; value: string; hint?: string; report?: string };
 
 /** A cell is text, or text linking to an absolute URL. The admin links it only on the site's own origin. */
 export type ReportCell = string | { text: string; href: string };
