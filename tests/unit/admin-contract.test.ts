@@ -1,5 +1,3 @@
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import {
     CONTRACT_VERSION,
@@ -14,6 +12,7 @@ import {
     verify,
     type SectionSaveResult,
 } from "@/lib/admin-contract";
+import packageJson from "../../package.json";
 
 const SECRET = "known-answer-secret";
 const NOW = 1_767_225_600; // 2026-01-01T00:00:00Z
@@ -57,8 +56,8 @@ describe("the admin contract", () => {
     });
 
     describe("signatures", () => {
-        // A fixed vector, computed independently (with openssl). The admin app's copy of the contract checks the
-        // same one, so the two can't drift apart unnoticed.
+        // A fixed vector, computed independently (with openssl). SherRao/admin checks the same one, so an installed
+        // package that signs differently from the panel fails here.
         it("match the known-answer vector", () => {
             const body = '{"data":{"headline":"hi"},"version":"3"}';
             expect(
@@ -273,17 +272,12 @@ describe("the admin contract", () => {
     });
 });
 
-// SherRao/admin owns the contract; every repo keeps a byte-for-byte copy, so the whole file's hash is pinned here.
-const CONTRACT_SHA256 = "c7f46426bde8e6e1f72a52c03edaad384732db9b5f571e6e9bbc1562ee576088";
-
-describe("contract file", () => {
-    it("is byte-for-byte the copy owned by SherRao/admin", () => {
-        const file = readFileSync(new URL("../../src/lib/admin-contract.ts", import.meta.url));
-        const hash = createHash("sha256").update(file).digest("hex");
+describe("the contract package", () => {
+    it("is pinned to an exact version", () => {
         expect(
-            hash,
-            "src/lib/admin-contract.ts differs from the pinned copy. SherRao/admin owns the contract: make the change " +
-                "there, then copy the whole file from SherRao/admin and update CONTRACT_SHA256 here.",
-        ).toBe(CONTRACT_SHA256);
+            packageJson.dependencies["@sherrao/admin-contract"],
+            "Pin @sherrao/admin-contract to an exact version in package.json, with no range. SherRao/admin owns the " +
+                "contract and publishes it, so each update here should be a deliberate one.",
+        ).toMatch(/^\d+\.\d+\.\d+$/);
     });
 });

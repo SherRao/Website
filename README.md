@@ -69,7 +69,9 @@ Locally, with `CONTENT_SOURCE=fixtures` and no `BLOB_READ_WRITE_TOKEN`, edits an
 
 ### Content API
 
-The standalone admin app reads and edits content through a signed API under `/api/admin/v1/` (see `openspec/changes/extract-content-admin/`). Every request carries `x-admin-timestamp` (Unix seconds) and `x-admin-signature`, an HMAC-SHA256 over the method, path and query, timestamp and the body's SHA-256, made with one of the secrets in `ADMIN_API_SECRETS`. Requests more than five minutes off the site's clock are refused. With no secret set, every request is refused. The signing code is in `src/lib/admin-contract.ts`, which is owned by SherRao/admin and copied byte for byte into this repo. Never edit it here: change it in SherRao/admin first, then copy the whole file and update the pinned hash in `tests/unit/admin-contract.test.ts`.
+The standalone admin app reads and edits content through a signed API under `/api/admin/v1/` (see `openspec/changes/extract-content-admin/`). Every request carries `x-admin-timestamp` (Unix seconds) and `x-admin-signature`, an HMAC-SHA256 over the method, path and query, timestamp and the body's SHA-256, made with one of the secrets in `ADMIN_API_SECRETS`. Requests more than five minutes off the site's clock are refused. With no secret set, every request is refused.
+
+The contract, including the signing code, is the npm package [`@sherrao/admin-contract`](https://www.npmjs.com/package/@sherrao/admin-contract), owned and published by [SherRao/admin](https://github.com/SherRao/admin). `src/lib/admin-contract.ts` re-exports it, and the rest of the code imports it from there. To change the contract, change it in SherRao/admin and update the package here once the new version is published. Its version in `package.json` is exact, which `tests/unit/admin-contract.test.ts` checks. Before a layout uses a new field kind, check that the panel that supports it is live.
 
 To rotate a secret without downtime:
 

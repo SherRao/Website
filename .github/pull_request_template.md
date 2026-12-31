@@ -68,9 +68,9 @@ The full list of Web Content Accessibility Guidelines can be found [here](https:
 # Contract Changes
 
 <!-- REQUIRED -->
-<!-- src/lib/admin-contract.ts is owned by SherRao/admin and copied byte-for-byte into this repo. -->
+<!-- The contract is the npm package @sherrao/admin-contract, owned and published by SherRao/admin. src/lib/admin-contract.ts only re-exports it. -->
 
-- [ ] If this changes src/lib/admin-contract.ts: it has been changed in SherRao/admin first, and this copy and its pin were updated from there.
+- [ ] If this updates @sherrao/admin-contract: the version in package.json is exact, and the panel that supports any new field kind this uses is live.
 
 # Changes to Dependencies
 
