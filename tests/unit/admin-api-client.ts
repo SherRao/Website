@@ -1,6 +1,6 @@
 import { vi } from "vitest";
+import { sign, SIGNATURE_WINDOW, type Body } from "@sherrao/admin-contract";
 import type { ContentRepository } from "@/content/repository";
-import { sign, SIGNATURE_WINDOW, type Body } from "@/lib/admin-contract";
 
 /** The secret the API tests configure, and an origin for their requests. */
 export const TEST_SECRET = "unit-test-secret";

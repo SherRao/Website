@@ -5,6 +5,11 @@ allowBuilds:
   # esbuild (drizzle-kit, tsx) ships its binary as an optional dependency; its install script only re-checks it.
   esbuild: false
 
+# pnpm holds back versions published less than a day ago. This lets in one version of the owner's own package, so
+# later versions still wait. Drop it at the next bump.
+minimumReleaseAgeExclude:
+  - "@sherrao/admin-contract@1.0.0"
+
 overrides:
   # @vercel/cli-config (via @vercel/blob) pins zod 4.1.11, which has GHSA-mrhx-c7xc-m3w5. Its latest release still does.
   # Drop this once it moves to zod >=4.6.6.
