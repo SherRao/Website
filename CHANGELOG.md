@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.14.6](https://github.com/SherRao/Website/compare/v0.14.5...v0.14.6) (2027-01-01)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump @types/node from 26.6.11 to 26.6.12 ([#236](https://github.com/SherRao/Website/issues/236)) ([0e897cc](https://github.com/SherRao/Website/commit/0e897ccf8f107eb23d2c3e8e6bc9bc73d9da7619))
+* **deps:** bump fast-xml-parser from 5.12.1 to 5.12.2 ([#233](https://github.com/SherRao/Website/issues/233)) ([1f3a9b3](https://github.com/SherRao/Website/commit/1f3a9b31ae3426d521944eb4df39314ea93b0571))
+* **deps:** bump js-yaml from 4.3.2 to 4.3.3 ([#239](https://github.com/SherRao/Website/issues/239)) ([6b9bb8e](https://github.com/SherRao/Website/commit/6b9bb8e58b6059a417c64148feff0cd8f80964a7))
+* **deps:** bump next from 16.5.2 to 16.5.3 ([#237](https://github.com/SherRao/Website/issues/237)) ([af3080f](https://github.com/SherRao/Website/commit/af3080f28fd0cef0933cfab04b2f4ee6f4a2034c))
+* **deps:** bump oxlint from 1.98.0 to 1.99.0 ([#235](https://github.com/SherRao/Website/issues/235)) ([d9bb097](https://github.com/SherRao/Website/commit/d9bb097d88c4e1154ac94147e46fd3a65a3e3826))
+* **deps:** bump typescript from 7.0.2 to 7.1.2 ([#234](https://github.com/SherRao/Website/issues/234)) ([7396bcd](https://github.com/SherRao/Website/commit/7396bcdb456f7527fb6713b25cd40795012dc67a))
+
 ## [0.14.5](https://github.com/SherRao/Website/compare/v0.14.4...v0.14.5) (2026-12-26)
 
 

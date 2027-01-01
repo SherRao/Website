@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Manifest, RevisionsPage, SectionRead } from "@sherrao/admin-contract";
 import { GET as manifest } from "@/app/api/admin/v1/manifest/route";
 import { GET as revisions } from "@/app/api/admin/v1/sections/[key]/revisions/route";
 import { GET as section } from "@/app/api/admin/v1/sections/[key]/route";
@@ -11,7 +12,6 @@ import {
 } from "@/content/repository";
 import { sectionKeys } from "@/content/schema";
 import { fixtures } from "@/content/seed";
-import type { Manifest, RevisionsPage, SectionRead } from "@/lib/admin-contract";
 import { call, spyOn, TEST_SECRET, untouched } from "./admin-api-client";
 
 /** Every read route, with a request it would answer. Groups that add routes add them to their own tests. */

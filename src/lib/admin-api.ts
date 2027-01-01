@@ -1,6 +1,4 @@
 import { revalidateTag } from "next/cache";
-import { contentTag } from "@/content";
-import { isSectionKey, type SectionKey } from "@/content/schema";
 import {
     parseSecrets,
     SIGNATURE_HEADER,
@@ -8,11 +6,13 @@ import {
     verify,
     type FieldError,
     type Rejection,
-} from "./admin-contract";
+} from "@sherrao/admin-contract";
+import { contentTag } from "@/content";
+import { isSectionKey, type SectionKey } from "@/content/schema";
 import type { Refusal, RefusalReason } from "./content-admin";
 
 /**
- * Shared by every route under /api/admin/v1: the content API the admin app calls (see src/lib/admin-contract.ts).
+ * Shared by every route under /api/admin/v1: the content API the admin app calls (see @sherrao/admin-contract).
  * Only the admin's server calls it, never a browser, so it sends no CORS headers.
  */
 

@@ -1,6 +1,6 @@
+import type { FieldError, Rejection, SaveResult, SectionSaveResult } from "@sherrao/admin-contract";
 import { canSaveContent, getRepository, isStaleVersionError, READ_ONLY_MESSAGE } from "@/content/repository";
 import { isBlobUrl, isSectionKey, sectionSchemas, type SectionData, type SectionKey } from "@/content/schema";
-import type { FieldError, Rejection, SaveResult, SectionSaveResult } from "./admin-contract";
 import { startsLikePdf, UPLOADS } from "./upload-rules";
 
 export type { Rejection, SaveResult, SectionSaveResult };
