@@ -1,6 +1,6 @@
+import type { RevisionsPage } from "@sherrao/admin-contract";
 import { getRepository } from "@/content/repository";
 import { json, signedSection } from "@/lib/admin-api";
-import type { RevisionsPage } from "@/lib/admin-contract";
 
 /** Revisions per page when the admin doesn't say, as on the in-site history page, and the most it can ask for. */
 const DEFAULT_LIMIT = 20;

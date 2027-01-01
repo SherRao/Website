@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { sign, type RevisionsPage, type SectionRead } from "../../../src/lib/admin-contract";
+import { sign, type RevisionsPage, type SectionRead } from "@sherrao/admin-contract";
 import { callApi, TEST_API_ENV } from "./content-api";
 
 type Profile = { headline: { lead: string; emphasis: string } };

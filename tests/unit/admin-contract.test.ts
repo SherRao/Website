@@ -11,7 +11,7 @@ import {
     TIMESTAMP_HEADER,
     verify,
     type SectionSaveResult,
-} from "@/lib/admin-contract";
+} from "@sherrao/admin-contract";
 import packageJson from "../../package.json";
 
 const SECRET = "known-answer-secret";

@@ -1,6 +1,6 @@
+import type { SectionRead, SectionSave } from "@sherrao/admin-contract";
 import { loadSectionForEditing } from "@/content";
 import { answerChange, json, parseJson, refuse, signedSection } from "@/lib/admin-api";
-import type { SectionRead, SectionSave } from "@/lib/admin-contract";
 import { saveSectionCore } from "@/lib/content-admin";
 
 /**

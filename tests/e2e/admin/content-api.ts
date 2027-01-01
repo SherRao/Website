@@ -1,5 +1,5 @@
 import type { APIRequestContext } from "@playwright/test";
-import { sign } from "../../../src/lib/admin-contract";
+import { sign } from "@sherrao/admin-contract";
 
 /** The content API secret for the test servers. Not a real one: it's only ever used here. */
 export const TEST_API_ENV = { ADMIN_API_SECRETS: "playwright-only-api-secret" };

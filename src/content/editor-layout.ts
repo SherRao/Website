@@ -4,13 +4,13 @@ import type {
     Flag,
     LayoutField,
     UploadRules,
-} from "@/lib/admin-contract";
+} from "@sherrao/admin-contract";
 import { UPLOADS, type UploadKind } from "@/lib/upload-rules";
 import type { SectionKey } from "./schema";
 
 /**
  * What each section's editor shows. Keys and nesting follow src/content/schema.ts; the schema decides what's valid,
- * this only decides how it's edited. It's the contract's layout type (src/lib/admin-contract.ts): plain data, served
+ * this only decides how it's edited. It's the contract's layout type (@sherrao/admin-contract): plain data, served
  * to the admin app in the manifest.
  */
 export type Field = LayoutField<UploadKind>;
